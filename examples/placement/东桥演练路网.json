@@ -1,0 +1,19 @@
+{
+  "jurisdiction": "演练县", "catalog": "eastbridge-exercise", "area": "东片区", "exercise": true,
+  "source": "桌面推演组·虚构WGS84路网01", "effective_at":"2026-11-26T09:25:00+08:00",
+  "nodes":{"集合点":[116.0000,30.0000],"桥头":[116.0020,30.0000],"西堤":[116.0030,30.0050],"体育馆":[116.0000,30.0018],"社区中心":[116.0060,30.0000]},
+  "cohorts":{"东片区待转移组":"集合点"},
+  "roads":[
+    {"id":"E1","subject":"桥头接线","start":"集合点","end":"桥头","two_way":true},
+    {"id":"E2","subject":"东桥","start":"桥头","end":"社区中心","two_way":true},
+    {"id":"E3","subject":"西堤引道","start":"集合点","end":"西堤","two_way":true},
+    {"id":"E4","subject":"社区接驳路","start":"西堤","end":"社区中心","two_way":true},
+    {"id":"E5","subject":"体育馆支路","start":"集合点","end":"体育馆","two_way":true}
+  ],
+  "shelters":[
+    {"id":"GYM","node":"体育馆","name":"体育馆安置点","accepting":true,"capacity":80,"occupied":80,"external_reserved":0,
+     "observed_at":"2026-11-26T09:22:00+08:00","valid_until":"2026-11-26T10:00:00+08:00","source":"体育馆管理员·模拟容量回报 CAP-01"},
+    {"id":"COMM","node":"社区中心","name":"社区中心安置点","accepting":true,"capacity":100,"occupied":52,"external_reserved":12,
+     "observed_at":"2026-11-26T09:24:00+08:00","valid_until":"2026-11-26T10:00:00+08:00","source":"社区中心管理员·模拟容量回报 CAP-02"}
+  ]
+}

@@ -1,0 +1,20 @@
+# Agent配置文件
+
+# Agent默认设置
+default_settings:
+  max_iterations: 10
+  timeout: 60
+
+# 以下是 DashScope 模式的角色覆盖；Ollama 模式共用 rag.yml 中的本地模型。
+model_mapping:
+  disaster_perception: qwen-vl-max  # 灾情感知使用视觉语言模型
+
+# Supervisor设置
+supervisor:
+  enabled: true
+  max_retries: 3
+
+# 工作流设置
+workflow:
+  parallel_execution: false
+  error_handling: "continue"  # continue | stop

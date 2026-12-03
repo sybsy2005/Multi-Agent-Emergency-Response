@@ -1,0 +1,48 @@
+[
+  {
+    "code": "YL-FLOOD",
+    "edition": "2026.2",
+    "title": "演练县洪涝转移安置预案",
+    "issuer": "演练县桌面推演组",
+    "jurisdiction": "演练县",
+    "hazard": "洪水",
+    "exercise": true,
+    "from": "2026-11-01",
+    "until": "2027-01-01",
+    "file": "演练县洪涝转移安置预案.txt",
+    "topics": {
+      "4.2.1": "route",
+      "4.2.2": "capacity",
+      "4.2.3": "shortfall"
+    },
+    "rules": {
+      "4.2.1": {
+        "operator": "verified_open_only",
+        "max_age_minutes": 60
+      },
+      "4.2.2": {
+        "operator": "capacity_less_occupied_and_holds"
+      },
+      "4.2.3": {
+        "operator": "shortest_then_report_gap"
+      }
+    }
+  },
+  {
+    "code": "YL-FLOOD",
+    "edition": "2026.1",
+    "title": "演练县洪涝转移安置预案",
+    "issuer": "演练县桌面推演组",
+    "jurisdiction": "演练县",
+    "hazard": "洪水",
+    "exercise": true,
+    "from": "2026-01-01",
+    "until": "2026-11-01",
+    "file": "旧版演练条款.txt",
+    "topics": {
+      "4.2.1": "route",
+      "4.2.2": "capacity",
+      "4.2.3": "shortfall"
+    }
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "as_of": "2026-11-26T09:30:00+08:00",
+  "network": {
+    "jurisdiction": "演练县",
+    "catalog": "eastbridge-exercise",
+    "area": "东片区",
+    "exercise": true,
+    "source": "桌面推演组·虚构WGS84路网01",
+    "effective_at": "2026-11-26T09:25:00+08:00",
+    "nodes": {
+      "集合点": [
+        116.0,
+        30.0
+      ],
+      "桥头": [
+        116.002,
+        30.0
+      ],
+      "西堤": [
+        116.003,
+        30.005
+      ],
+      "体育馆": [
+        116.0,
+        30.0018
+      ],
+      "社区中心": [
+        116.006,
+        30.0
+      ]
+    },
+    "cohorts": {
+      "东片区待转移组": "集合点"
+    },
+    "roads": [
+      {
+        "id": "E1",
+        "subject": "桥头接线",
+        "start": "集合点",
+        "end": "桥头",
+        "two_way": true,
+        "length_m": 192.9725605002899
+      },
+      {
+        "id": "E2",
+        "subject": "东桥",
+        "start": "桥头",
+        "end": "社区中心",
+        "two_way": true,
+        "length_m": 385.94512098329056
+      },
+      {
+        "id": "E3",
+        "subject": "西堤引道",
+        "start": "集合点",
+        "end": "西堤",
+        "two_way": true,
+        "length_m": 625.2911751978054
+      },
+      {
+        "id": "E4",
+        "subject": "社区接驳路",
+        "start": "西堤",
+        "end": "社区中心",
+        "two_way": true,
+        "length_m": 625.2911751992172
+      },
+      {
+        "id": "E5",
+        "subject": "体育馆支路",
+        "start": "集合点",
+        "end": "体育馆",
+        "two_way": true,
+        "length_m": 199.53442379466034
+      }
+    ],
+    "shelters": [
+      {
+        "id": "GYM",
+        "node": "体育馆",
+        "name": "体育馆安置点",
+        "accepting": true,
+        "capacity": 80,
+        "occupied": 80,
+        "external_reserved": 0,
+        "observed_at": "2026-11-26T09:22:00+08:00",
+        "valid_until": "2026-11-26T10:00:00+08:00",
+        "source": "体育馆管理员·模拟容量回报 CAP-01"
+      },
+      {
+        "id": "COMM",
+        "node": "社区中心",
+        "name": "社区中心安置点",
+        "accepting": true,
+        "capacity": 100,
+        "occupied": 52,
+        "external_reserved": 12,
+        "observed_at": "2026-11-26T09:24:00+08:00",
+        "valid_until": "2026-11-26T10:00:00+08:00",
+        "source": "社区中心管理员·模拟容量回报 CAP-02"
+      }
+    ]
+  },
+  "max_age_minutes": 60,
+  "other_holds": {}
+}

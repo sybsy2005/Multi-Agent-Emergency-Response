@@ -1,0 +1,20 @@
+chat_provider: ollama
+ollama:
+  model: qwen3-vl:8b
+  base_url: http://127.0.0.1:11434
+  num_ctx: 24576
+  num_predict: 8192
+chat_model_name: deepseek-flash
+embedding_provider: local_bge
+embedding_model_name: text-embedding-v4
+knowledge:
+  source_directory: knowledge/sources
+  top_k: 3
+  backend: neo4j
+  neo4j:
+    username: neo4j
+    uri: neo4j://127.0.0.1:7687
+    database: earthquake2
+    space: rescue-command
+unified_chat: true
+chat_deepseek_secret_ref: d8648eef42714733b74dbf22ac9b281d

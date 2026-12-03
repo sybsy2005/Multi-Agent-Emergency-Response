@@ -1,0 +1,11 @@
+.env
+config/amap.yml
+.venv/
+.venv-baseline/
+.pytest_cache/
+__pycache__/
+*.pyc
+logs/
+outputs/
+models/bge-small-zh-v1.5/
+.incident-local/

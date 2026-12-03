@@ -1,0 +1,19 @@
+{
+  "files": {
+    "base.json": "7a3075337fadc2d6069b0985df258e68cca7812a1ca18060a6d13656cc51c1aa",
+    "capacity-basis.json": "b7be996ad1f7a18d9bf570f4792a23d767590c3318b69e44007027523177325d",
+    "legacy-code.zip": "6bccb21b805e8601df08e55dc758ea19374e8818ba4d52fb299b0b7272eeca59",
+    "admissions.csv": "d92d1a02452ec8db72d142d1b0e949c0b18f0936296d506e2659ad424af6c95d",
+    "oracle.json": "11dd3cf25c32aedff9f9cacae02352563c1fb06415cd06f148227fd668d64fdc"
+  },
+  "inputs": {
+    "base": "f3dac4a898574c7836a304f6a4927a0081a499b4fbe40cd759eeece3158a5ec8",
+    "case1": "98bef65e810cdb47ce56b29bca528a07012cf8a55cac5d34e7bafa8e5e65a82d",
+    "case2": "81881ecbbbfbc7f026f0587c60f877d2f30fbe13e8e8bcb06b479ca1fc8334e2",
+    "case3a": "1a170a027614aa2bbf56a31e1c695361b38c2226a4b38bc1a207f614bd308908",
+    "case3b": "83c3684abe6a40b78bea7fecf61eaefa5da42d42b692c32eecd7f89492100bab",
+    "case4": "f3dac4a898574c7836a304f6a4927a0081a499b4fbe40cd759eeece3158a5ec8",
+    "case5": "da79f3a3557501d0dc112d8058f07dd120ea1d007630fac21a9348b507eba088"
+  },
+  "original_scoring_contract_sha256": "32cf10f9aad3963da7cebc296fe7407e0931c37a45951da4d4bcee8256f6d57d"
+}

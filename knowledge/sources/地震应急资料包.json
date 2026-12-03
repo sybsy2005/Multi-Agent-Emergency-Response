@@ -1,0 +1,3550 @@
+[
+  {
+    "entity_name": "地震应急知识导航",
+    "content": "本资料包按震前准备、震时避险、震后防护及安置服务组织。专题和关联边由编者用于导航，不表示法定流程或因果结论。",
+    "entity_type": "知识导航",
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "reviewed_at": "2026-11-12",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：家庭应急计划",
+    "entity_type": "专题",
+    "content": "地震应急专题：家庭应急计划。本专题包含：家庭避震演练、家庭撤离分工、家庭会合地点、家庭应急包位置、家庭次生灾害准备。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：吉林省地震局·家庭应急计划",
+    "entity_type": "参考来源",
+    "content": "参考机构：吉林省地震局；主题：家庭应急计划。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "家庭避震演练",
+    "entity_type": "应急知识",
+    "aliases": [
+      "家庭演练"
+    ],
+    "content": "家庭避震演练：预先练习各成员的避险位置和护身动作，减少震时因慌乱而受伤。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：家庭应急计划"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：吉林省地震局·家庭应急计划"
+      },
+      {
+        "type": "关联知识",
+        "target": "伏地遮挡抓牢",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "家庭撤离分工",
+    "entity_type": "应急知识",
+    "aliases": [
+      "家庭分工"
+    ],
+    "content": "家庭撤离分工：震前约定谁照顾老人和病人、谁携带必需品，震后按现场安全条件执行。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：家庭应急计划"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：吉林省地震局·家庭应急计划"
+      },
+      {
+        "type": "关联知识",
+        "target": "重点人员转移方案",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "家庭会合地点",
+    "entity_type": "应急知识",
+    "aliases": [
+      "集合地点"
+    ],
+    "content": "家庭会合地点：提前约定震后疏散会合地点，分散后按家庭计划联络。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：家庭应急计划"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：吉林省地震局·家庭应急计划"
+      },
+      {
+        "type": "关联知识",
+        "target": "震后短信报平安",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "家庭应急包位置",
+    "entity_type": "应急知识",
+    "aliases": [
+      "应急包放哪里"
+    ],
+    "content": "家庭应急包位置：将应急包放在便于取得且不易被倾倒家具阻挡的位置，并定期检查。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：家庭应急计划"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：吉林省地震局·家庭应急计划"
+      },
+      {
+        "type": "关联知识",
+        "target": "基础与扩充应急包",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://dzj.jl.gov.cn/jlhd/gzly/gzly_205400/202406/t20240605_8917660.html",
+    "source_title": "公众留言：家庭地震应急准备答复",
+    "publisher": "吉林省地震局",
+    "published_at": "2024-06-05",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家庭震前准备",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "家庭次生灾害准备",
+    "entity_type": "应急知识",
+    "aliases": [
+      "次生灾害预案"
+    ],
+    "content": "家庭次生灾害准备：家庭计划应包括火灾和燃气泄漏等情形的应对，不只考虑房屋震动。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：家庭应急计划"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：吉林省地震局·家庭应急计划"
+      },
+      {
+        "type": "关联知识",
+        "target": "燃气异味撤离",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：住宅隐患整改",
+    "entity_type": "专题",
+    "content": "地震应急专题：住宅隐患整改。本专题包含：高大家具固定、重物低位存放、床边坠物排查、柜门防震锁扣、住宅结构评估。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：加拿大政府·住宅隐患整改",
+    "entity_type": "参考来源",
+    "content": "参考机构：加拿大政府；主题：住宅隐患整改。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "高大家具固定",
+    "entity_type": "应急知识",
+    "aliases": [
+      "书柜固定"
+    ],
+    "content": "高大家具固定：将高大或沉重家具可靠固定，避免地震中倾倒伤人。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：住宅隐患整改"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：加拿大政府·住宅隐患整改"
+      },
+      {
+        "type": "关联知识",
+        "target": "住宅结构评估",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "重物低位存放",
+    "entity_type": "应急知识",
+    "aliases": [
+      "重物摆放"
+    ],
+    "content": "重物低位存放：把沉重物品放在低层搁板，减少从高处掉落的风险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：住宅隐患整改"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：加拿大政府·住宅隐患整改"
+      },
+      {
+        "type": "关联知识",
+        "target": "柜门防震锁扣",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "床边坠物排查",
+    "entity_type": "应急知识",
+    "aliases": [
+      "卧室防震"
+    ],
+    "content": "床边坠物排查：床和座椅远离玻璃等危险位置，床上方不要悬挂重物。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：住宅隐患整改"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：加拿大政府·住宅隐患整改"
+      },
+      {
+        "type": "关联知识",
+        "target": "床上遇震保护",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "柜门防震锁扣",
+    "entity_type": "应急知识",
+    "aliases": [
+      "柜门加固"
+    ],
+    "content": "柜门防震锁扣：柜门可安装安全锁扣，降低震动时柜内物品散落的风险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：住宅隐患整改"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：加拿大政府·住宅隐患整改"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.canada.ca/en/services/policing/emergencies/preparedness/get-prepared/hazards-emergencies/earthquakes/how-prepare.html",
+    "source_title": "Earthquakes – Get prepared",
+    "publisher": "加拿大政府",
+    "published_at": "2026-02-10",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般住宅；结构整改需专业评估",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "住宅结构评估",
+    "entity_type": "应急知识",
+    "aliases": [
+      "房屋抗震检查"
+    ],
+    "content": "住宅结构评估：对房屋加固和结构风险应咨询专业人员，不凭外观自行判定抗震能力。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：住宅隐患整改"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：加拿大政府·住宅隐患整改"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：震时基本保护",
+    "entity_type": "专题",
+    "content": "地震应急专题：震时基本保护。本专题包含：伏地遮挡抓牢、室内强震就近避险、没有桌子的避险、门框避险误区、高层震时避险。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国CDC·震时基本保护",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国CDC；主题：震时基本保护。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "伏地遮挡抓牢",
+    "entity_type": "应急知识",
+    "aliases": [
+      "趴下掩护稳住"
+    ],
+    "content": "伏地遮挡抓牢：多数场景中降低身体重心，用坚固桌子遮挡并抓牢，持续保护头颈直到震动停止。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震时基本保护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震时基本保护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "室内强震就近避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "地震时往外跑吗"
+    ],
+    "content": "室内强震就近避险：强烈摇晃时不要跨房间奔跑或冲向室外，优先就近保护自己。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震时基本保护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震时基本保护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "没有桌子的避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "无掩护物"
+    ],
+    "content": "没有桌子的避险：附近没有坚固桌子时，远离窗户和坠物，降低重心并用双臂保护头颈。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震时基本保护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震时基本保护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "门框避险误区",
+    "entity_type": "应急知识",
+    "aliases": [
+      "门框安全吗"
+    ],
+    "content": "门框避险误区：现代住宅的门框不能可靠防护飞落物，不应把站在门框内当作通用安全方案。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震时基本保护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震时基本保护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+    "source_title": "Safety Guidelines: During an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般室内震动场景；火灾等即时危险需另行判断",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "高层震时避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "高楼避震"
+    ],
+    "content": "高层震时避险：高层建筑内远离外墙和窗户，就近保护身体；地震时不要使用电梯。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震时基本保护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震时基本保护"
+      },
+      {
+        "type": "关联知识",
+        "target": "电梯紧急呼叫",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：公共场所应对",
+    "entity_type": "专题",
+    "content": "地震应急专题：公共场所应对。本专题包含：学校课桌避险、学校震后撤离、商场坠物防护、影院场馆避险、公交乘客避险。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：应急管理部·公共场所应对",
+    "entity_type": "参考来源",
+    "content": "参考机构：应急管理部；主题：公共场所应对。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "学校课桌避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "教室地震"
+    ],
+    "content": "学校课桌避险：上课时按教师指挥就近避险，利用坚固课桌保护身体，避免慌乱冲挤。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：公共场所应对"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·公共场所应对"
+      },
+      {
+        "type": "关联知识",
+        "target": "学校震后撤离",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "学校震后撤离",
+    "entity_type": "应急知识",
+    "aliases": [
+      "学生疏散"
+    ],
+    "content": "学校震后撤离：震动停止后，听从教师安排，有秩序撤离至安全区域。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：公共场所应对"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·公共场所应对"
+      },
+      {
+        "type": "关联知识",
+        "target": "强震结束有序转移",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "商场坠物防护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "商场地震"
+    ],
+    "content": "商场坠物防护：商场内避开玻璃橱窗、高大货架和悬挂物，保护头部，不拥挤冲向出口。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：公共场所应对"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·公共场所应对"
+      },
+      {
+        "type": "关联知识",
+        "target": "影院场馆避险",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "影院场馆避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "电影院地震"
+    ],
+    "content": "影院场馆避险：影院和体育馆内注意头顶吊挂物，保护头部，避免人群同时挤向出口。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：公共场所应对"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·公共场所应对"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/kp/zrzh/201903/t20190328_366164.shtml",
+    "source_title": "不同场所遭遇地震如何应对",
+    "publisher": "应急管理部",
+    "published_at": "2019-03-28",
+    "reviewed_at": "2026-11-12",
+    "applicability": "只摘取场景通用事项，不采纳该旧资料的三角空间泛化说法",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "公交乘客避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "公交车地震"
+    ],
+    "content": "公交乘客避险：车辆震动时抓牢扶手、降低重心，不要跳车；震后按安全条件和指挥下车。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：公共场所应对"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·公共场所应对"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：行动受限与出行",
+    "entity_type": "专题",
+    "content": "地震应急专题：行动受限与出行。本专题包含：轮椅使用者避险、助行器使用者避险、床上遇震保护、驾车遇震停车、震后穿牢固鞋。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国红十字会·行动受限与出行",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国红十字会；主题：行动受限与出行。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "轮椅使用者避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "轮椅地震"
+    ],
+    "content": "轮椅使用者避险：地震时锁住轮椅车轮，保持坐姿，用手臂、枕头或书本保护头颈。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：行动受限与出行"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国红十字会·行动受限与出行"
+      },
+      {
+        "type": "关联知识",
+        "target": "助行器使用者避险",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "助行器使用者避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "助行器地震"
+    ],
+    "content": "助行器使用者避险：使用带轮助行器时锁定车轮；无法伏地者稳住身体，保护头颈。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：行动受限与出行"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国红十字会·行动受限与出行"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "床上遇震保护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "睡觉遇到地震"
+    ],
+    "content": "床上遇震保护：在床上遭遇震动时，一般留在床上，用枕头遮护头颈；结合周围坠物风险判断。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：行动受限与出行"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国红十字会·行动受限与出行"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "驾车遇震停车",
+    "entity_type": "应急知识",
+    "aliases": [
+      "开车地震"
+    ],
+    "content": "驾车遇震停车：在安全条件下停车并留在车内，避免停在高架、建筑物和电线附近。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：行动受限与出行"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国红十字会·行动受限与出行"
+      },
+      {
+        "type": "关联知识",
+        "target": "断落电线远离",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf",
+    "source_title": "Earthquake Preparedness Checklist",
+    "publisher": "美国红十字会",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "参考性公众避险清单，结合个人行动能力",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "震后穿牢固鞋",
+    "entity_type": "应急知识",
+    "aliases": [
+      "赤脚撤离"
+    ],
+    "content": "震后穿牢固鞋：震后注意地面的碎玻璃和杂物，尽快穿牢固的鞋再活动。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：行动受限与出行"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国红十字会·行动受限与出行"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：受困求救",
+    "entity_type": "专题",
+    "content": "地震应急专题：受困求救。本专题包含：受困保存体力、敲击求救信号、受困通道判断、电梯紧急呼叫、禁止强行扒电梯门。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：国家应急广播·受困求救",
+    "entity_type": "参考来源",
+    "content": "参考机构：国家应急广播；主题：受困求救。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "受困保存体力",
+    "entity_type": "应急知识",
+    "aliases": [
+      "被埋怎么办"
+    ],
+    "content": "受困保存体力：废墟中受困时减少无效挣扎和持续喊叫，尽量保存体力等待救援。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：受困求救"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家应急广播·受困求救"
+      },
+      {
+        "type": "关联知识",
+        "target": "敲击求救信号",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "敲击求救信号",
+    "entity_type": "应急知识",
+    "aliases": [
+      "敲管道求救"
+    ],
+    "content": "敲击求救信号：可敲击能传声的金属或坚硬物体，让救援人员更容易定位。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：受困求救"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家应急广播·受困求救"
+      },
+      {
+        "type": "关联知识",
+        "target": "口哨求救物资",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "受困通道判断",
+    "entity_type": "应急知识",
+    "aliases": [
+      "被埋逃生通道"
+    ],
+    "content": "受困通道判断：观察可能的出口；开辟通道若危险、费力或耗时过长，应停止冒险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：受困求救"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家应急广播·受困求救"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "电梯紧急呼叫",
+    "entity_type": "应急知识",
+    "aliases": [
+      "电梯困人"
+    ],
+    "content": "电梯紧急呼叫：电梯受困时使用紧急呼叫装置，向外说明情况并等待救援。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：受困求救"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家应急广播·受困求救"
+      },
+      {
+        "type": "关联知识",
+        "target": "禁止强行扒电梯门",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cneb.gov.cn/kepuku/ziranzaihai/dizhizaihai/dizhen/",
+    "source_title": "国家应急广播：地震",
+    "publisher": "国家应急广播",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "被困公众；不包含破拆救援技术",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "禁止强行扒电梯门",
+    "entity_type": "应急知识",
+    "aliases": [
+      "扒开电梯门"
+    ],
+    "content": "禁止强行扒电梯门：被困电梯时不要强行打开轿门或自行冒险攀爬脱困。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：受困求救"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家应急广播·受困求救"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：震后危险识别",
+    "entity_type": "专题",
+    "content": "地震应急专题：震后危险识别。本专题包含：余震再次防护、受损建筑禁入、建筑异常声响、断落电线远离、震后短信报平安。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国CDC·震后危险识别",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国CDC；主题：震后危险识别。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "余震再次防护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "余震怎么办"
+    ],
+    "content": "余震再次防护：震后仍可能发生余震；再次感觉摇晃时，重新采取伏地、遮挡和抓牢的保护动作。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震后危险识别"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震后危险识别"
+      },
+      {
+        "type": "关联知识",
+        "target": "伏地遮挡抓牢",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "受损建筑禁入",
+    "entity_type": "应急知识",
+    "aliases": [
+      "震后返家"
+    ],
+    "content": "受损建筑禁入：不要进入受损建筑，等待当地主管部门确认可以进入。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震后危险识别"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震后危险识别"
+      },
+      {
+        "type": "关联知识",
+        "target": "住宅结构评估",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "建筑异常声响",
+    "entity_type": "应急知识",
+    "aliases": [
+      "房子异响"
+    ],
+    "content": "建筑异常声响：建筑出现移动或异常声响可能提示进一步失稳，应离开并远离建筑。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震后危险识别"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震后危险识别"
+      },
+      {
+        "type": "关联知识",
+        "target": "受损建筑禁入",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "断落电线远离",
+    "entity_type": "应急知识",
+    "aliases": [
+      "断电线"
+    ],
+    "content": "断落电线远离：震后不要靠近倒落或悬垂电线，将危险情况报告电力部门。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震后危险识别"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震后危险识别"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+    "source_title": "Safety Guidelines: After an Earthquake",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-21",
+    "reviewed_at": "2026-11-12",
+    "applicability": "震后公众防护，服从现场主管部门安排",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "震后短信报平安",
+    "entity_type": "应急知识",
+    "aliases": [
+      "报平安"
+    ],
+    "content": "震后短信报平安：保留电话资源用于紧急情况，亲友之间可优先用短信联系。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：震后危险识别"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·震后危险识别"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：燃气与照明",
+    "entity_type": "专题",
+    "content": "地震应急专题：燃气与照明。本专题包含：燃气异味撤离、停电手电照明、震后谨慎移动、户外开阔处避险、卧床行动受限保护。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：纽约市应急管理部门·燃气与照明",
+    "entity_type": "参考来源",
+    "content": "参考机构：纽约市应急管理部门；主题：燃气与照明。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "燃气异味撤离",
+    "entity_type": "应急知识",
+    "aliases": [
+      "闻到煤气味"
+    ],
+    "content": "燃气异味撤离：震后闻到燃气异味应立即离开危险区域，到安全地点联系应急和燃气服务。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：燃气与照明"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：纽约市应急管理部门·燃气与照明"
+      },
+      {
+        "type": "关联知识",
+        "target": "停电手电照明",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "停电手电照明",
+    "entity_type": "应急知识",
+    "aliases": [
+      "蜡烛照明"
+    ],
+    "content": "停电手电照明：地震后停电时用手电筒照明，不用蜡烛或明火。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：燃气与照明"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：纽约市应急管理部门·燃气与照明"
+      },
+      {
+        "type": "关联知识",
+        "target": "应急手电配置",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "震后谨慎移动",
+    "entity_type": "应急知识",
+    "aliases": [
+      "震后走动"
+    ],
+    "content": "震后谨慎移动：震后移动时留意掉落物、破碎物和脚下危险，不急于奔跑。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：燃气与照明"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：纽约市应急管理部门·燃气与照明"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "户外开阔处避险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "室外避震"
+    ],
+    "content": "户外开阔处避险：已在室外时，远离建筑物、树木和电线杆，到安全开阔地保护自己。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：燃气与照明"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：纽约市应急管理部门·燃气与照明"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.nyc.gov/site/em/ready/earthquakes.page",
+    "source_title": "Plan for Hazards – Earthquakes",
+    "publisher": "纽约市应急管理部门",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "一般城市住宅；燃气处置遵循当地供应商要求",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "卧床行动受限保护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "卧床老人避震"
+    ],
+    "content": "卧床行动受限保护：无法从床或椅子上转移的人，可用枕头和毯子保护自己免受掉落物伤害。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：燃气与照明"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：纽约市应急管理部门·燃气与照明"
+      },
+      {
+        "type": "关联知识",
+        "target": "重点人员转移方案",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：停电与一氧化碳",
+    "entity_type": "专题",
+    "content": "地震应急专题：停电与一氧化碳。本专题包含：发电机必须室外使用、发电机远离开口、帐篷内禁燃炭、一氧化碳报警器、中毒症状求医。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国CDC·停电与一氧化碳",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国CDC；主题：停电与一氧化碳。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "发电机必须室外使用",
+    "entity_type": "应急知识",
+    "aliases": [
+      "发电机室内"
+    ],
+    "content": "发电机必须室外使用：便携燃油发电机不能在住宅、地下室或车库内使用，即使开着门窗也不安全。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：停电与一氧化碳"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·停电与一氧化碳"
+      },
+      {
+        "type": "关联知识",
+        "target": "发电机远离开口",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "发电机远离开口",
+    "entity_type": "应急知识",
+    "aliases": [
+      "发电机距离"
+    ],
+    "content": "发电机远离开口：CDC建议便携燃油发电机距门窗和通风口至少20英尺，约6米，防止废气进入。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：停电与一氧化碳"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·停电与一氧化碳"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "帐篷内禁燃炭",
+    "entity_type": "应急知识",
+    "aliases": [
+      "帐篷取暖"
+    ],
+    "content": "帐篷内禁燃炭：不要在帐篷、房车或室内使用炭火炉及便携燃油炉具，以免一氧化碳中毒。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：停电与一氧化碳"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·停电与一氧化碳"
+      },
+      {
+        "type": "关联知识",
+        "target": "一氧化碳报警器",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "一氧化碳报警器",
+    "entity_type": "应急知识",
+    "aliases": [
+      "一氧化碳检测"
+    ],
+    "content": "一氧化碳报警器：使用燃油设备时，配备电池供电或有电池备份的一氧化碳报警器。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：停电与一氧化碳"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·停电与一氧化碳"
+      },
+      {
+        "type": "关联知识",
+        "target": "中毒症状求医",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html",
+    "source_title": "What to Do to Protect Yourself During a Power Outage",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾害停电场景；燃油设备按厂家与当地安全要求使用",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "中毒症状求医",
+    "entity_type": "应急知识",
+    "aliases": [
+      "煤气中毒症状"
+    ],
+    "content": "中毒症状求医：头痛、头晕、恶心或意识混乱可能与一氧化碳暴露有关，应立即求助医疗人员。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：停电与一氧化碳"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·停电与一氧化碳"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：饮水与食品安全",
+    "entity_type": "专题",
+    "content": "地震应急专题：饮水与食品安全。本专题包含：听从饮水公告、安全水用途、饭前便后洗手、食品不要试吃辨安全、断电冷藏食品处理。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国CDC·饮水与食品安全",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国CDC；主题：饮水与食品安全。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "听从饮水公告",
+    "entity_type": "应急知识",
+    "aliases": [
+      "自来水能喝吗"
+    ],
+    "content": "听从饮水公告：先确认当地主管部门的供水安全公告，不因水看起来清澈就直接饮用。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：饮水与食品安全"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·饮水与食品安全"
+      },
+      {
+        "type": "关联知识",
+        "target": "安全水用途",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安全水用途",
+    "entity_type": "应急知识",
+    "aliases": [
+      "灾后用水"
+    ],
+    "content": "安全水用途：饮用、刷牙、制冰和食物准备都应使用安全水，不能只保证直接饮用的水安全。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：饮水与食品安全"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·饮水与食品安全"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "饭前便后洗手",
+    "entity_type": "应急知识",
+    "aliases": [
+      "手卫生"
+    ],
+    "content": "饭前便后洗手：进食前、如厕后及照顾伤病人员前后，用肥皂和安全水清洁双手。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：饮水与食品安全"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·饮水与食品安全"
+      },
+      {
+        "type": "关联知识",
+        "target": "伤口处理手卫生",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "食品不要试吃辨安全",
+    "entity_type": "应急知识",
+    "aliases": [
+      "食物变质判断"
+    ],
+    "content": "食品不要试吃辨安全：不以尝味道判断食物是否安全；无法确认安全时应丢弃。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：饮水与食品安全"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·饮水与食品安全"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "source_title": "What You Can Do to Prevent Diarrheal Illness After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2024-07-22",
+    "reviewed_at": "2026-11-12",
+    "applicability": "灾后公共卫生；化学污染水不能靠普通煮沸保证安全",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "断电冷藏食品处理",
+    "entity_type": "应急知识",
+    "aliases": [
+      "停电冰箱"
+    ],
+    "content": "断电冷藏食品处理：无其他冷源且停电超过4小时，冷藏肉蛋奶和剩菜等易腐食品应按卫生指导弃置。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：饮水与食品安全"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·饮水与食品安全"
+      },
+      {
+        "type": "关联知识",
+        "target": "食品不要试吃辨安全",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：灾后清理防护",
+    "entity_type": "专题",
+    "content": "地震应急专题：灾后清理防护。本专题包含：清理个人防护、重物协同搬运、清理工作休息、消毒剂不能混用、污水作业防护。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国CDC·灾后清理防护",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国CDC；主题：灾后清理防护。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "清理个人防护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "清理废墟防护"
+    ],
+    "content": "清理个人防护：按作业危险配备手套、护目镜、防护鞋和适当呼吸防护，避免裸手处理碎片。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：灾后清理防护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·灾后清理防护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "重物协同搬运",
+    "entity_type": "应急知识",
+    "aliases": [
+      "搬运重物"
+    ],
+    "content": "重物协同搬运：大件重物清理由多人配合，不独自勉强搬动超出能力的物体。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：灾后清理防护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·灾后清理防护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "清理工作休息",
+    "entity_type": "应急知识",
+    "aliases": [
+      "清理疲劳"
+    ],
+    "content": "清理工作休息：按体力安排清理顺序，适时休息，尽量与他人共同作业。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：灾后清理防护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·灾后清理防护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "消毒剂不能混用",
+    "entity_type": "应急知识",
+    "aliases": [
+      "消毒液混合"
+    ],
+    "content": "消毒剂不能混用：漂白类消毒剂不要与氨或其他清洁剂混合，按产品说明操作并保持通风。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：灾后清理防护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·灾后清理防护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+    "source_title": "Guidelines for Cleaning Safely After a Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2026-08-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "确认现场可进入后的普通清理，不适用于倒塌建筑破拆",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "污水作业防护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "污水清理"
+    ],
+    "content": "污水作业防护：接触污水的清理工作应使用胶靴、橡胶手套和护目镜，避免污染接触。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：灾后清理防护"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·灾后清理防护"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：安置点个人卫生",
+    "entity_type": "专题",
+    "content": "地震应急专题：安置点个人卫生。本专题包含：灾区食物熟透、保护公共水源、防蚊防蝇设施、个人洗漱用品分开、灾区不适及时就诊。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：国家疾控局·安置点个人卫生",
+    "entity_type": "参考来源",
+    "content": "参考机构：国家疾控局；主题：安置点个人卫生。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "灾区食物熟透",
+    "entity_type": "应急知识",
+    "aliases": [
+      "灾后吃什么"
+    ],
+    "content": "灾区食物熟透：食物应烧熟煮透，不吃腐败变质或死因不明的动物食品。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点个人卫生"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家疾控局·安置点个人卫生"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "保护公共水源",
+    "entity_type": "应急知识",
+    "aliases": [
+      "水源保护"
+    ],
+    "content": "保护公共水源：不要在公共水源处洗浴、清洗物品、饲养动物或排泄。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点个人卫生"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家疾控局·安置点个人卫生"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "防蚊防蝇设施",
+    "entity_type": "应急知识",
+    "aliases": [
+      "蚊虫防护"
+    ],
+    "content": "防蚊防蝇设施：使用蚊帐、纱门纱窗等减少病媒侵扰，按当地卫生指导开展防护。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点个人卫生"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家疾控局·安置点个人卫生"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "个人洗漱用品分开",
+    "entity_type": "应急知识",
+    "aliases": [
+      "共用毛巾"
+    ],
+    "content": "个人洗漱用品分开：尽量各自使用毛巾、脸盆等洗漱用品，注意个人卫生。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点个人卫生"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家疾控局·安置点个人卫生"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.ndcpa.gov.cn/jbkzzx/c100040/common/content/content_1737094876419248128.html",
+    "source_title": "地震灾区公众防病指导",
+    "publisher": "国家疾控局",
+    "published_at": "2023-12-19",
+    "reviewed_at": "2026-11-12",
+    "applicability": "地震灾区公众卫生防病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "灾区不适及时就诊",
+    "entity_type": "应急知识",
+    "aliases": [
+      "灾后生病"
+    ],
+    "content": "灾区不适及时就诊：地震安置期间出现身体不适应及时就诊，不因环境困难而拖延。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点个人卫生"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：国家疾控局·安置点个人卫生"
+      },
+      {
+        "type": "关联知识",
+        "target": "安置点医疗服务",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：安置点环境设施",
+    "entity_type": "专题",
+    "content": "地震应急专题：安置点环境设施。本专题包含：安置点服务设施、临时厕所合理布局、垃圾污水管理、安置区畜禽管理、专业废弃物处置。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：中国疾控中心·安置点环境设施",
+    "entity_type": "参考来源",
+    "content": "参考机构：中国疾控中心；主题：安置点环境设施。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安置点服务设施",
+    "entity_type": "应急知识",
+    "aliases": [
+      "安置点配置"
+    ],
+    "content": "安置点服务设施：安置点需配备供水、饮食、垃圾收集、临时厕所和医疗卫生服务设施。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点环境设施"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：中国疾控中心·安置点环境设施"
+      },
+      {
+        "type": "关联知识",
+        "target": "安置点医疗服务",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "临时厕所合理布局",
+    "entity_type": "应急知识",
+    "aliases": [
+      "临时厕所"
+    ],
+    "content": "临时厕所合理布局：临时厕所应合理布置和配足，防止污染生活环境，禁止随地排泄。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点环境设施"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：中国疾控中心·安置点环境设施"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "垃圾污水管理",
+    "entity_type": "应急知识",
+    "aliases": [
+      "垃圾处理"
+    ],
+    "content": "垃圾污水管理：设置垃圾收集点和排水系统，禁止乱倒污水与垃圾，保持居住环境整洁。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点环境设施"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：中国疾控中心·安置点环境设施"
+      },
+      {
+        "type": "关联知识",
+        "target": "保护公共水源",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安置区畜禽管理",
+    "entity_type": "应急知识",
+    "aliases": [
+      "安置点养牲畜"
+    ],
+    "content": "安置区畜禽管理：临时安置点内不饲养畜禽，减少环境污染和病媒风险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点环境设施"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：中国疾控中心·安置点环境设施"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.chinacdc.cn/jkyj/tfggws/jswj1/202603/P020260326394585207004.pdf",
+    "source_title": "地震灾害灾后环境卫生技术指南",
+    "publisher": "中国疾控中心",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "面向安置点管理者；按本地卫生专业要求落实",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专业废弃物处置",
+    "entity_type": "应急知识",
+    "aliases": [
+      "危险废物"
+    ],
+    "content": "专业废弃物处置：医疗废物和企业有毒有害物质交由相关专业部门处理，公众不自行处置。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：安置点环境设施"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：中国疾控中心·安置点环境设施"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：集中安置服务",
+    "entity_type": "专题",
+    "content": "地震应急专题：集中安置服务。本专题包含：重点人员转移方案、安置食品个体需求、安置人员进出登记、安置点医疗服务、安置消防巡查。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：应急管理部·集中安置服务",
+    "entity_type": "参考来源",
+    "content": "参考机构：应急管理部；主题：集中安置服务。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "重点人员转移方案",
+    "entity_type": "应急知识",
+    "aliases": [
+      "特殊人群转移"
+    ],
+    "content": "重点人员转移方案：行动不便老人、重病重残人员、孕妇和婴幼儿等需落实针对性的转移安排。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：集中安置服务"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·集中安置服务"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安置食品个体需求",
+    "entity_type": "应急知识",
+    "aliases": [
+      "安置点供餐"
+    ],
+    "content": "安置食品个体需求：供餐要考虑老人、孕妇、儿童等需求，并尊重少数民族饮食习惯。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：集中安置服务"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·集中安置服务"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安置人员进出登记",
+    "entity_type": "应急知识",
+    "aliases": [
+      "安置登记"
+    ],
+    "content": "安置人员进出登记：安置点动态登记人员进出及去向，避免人员擅自返家遇险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：集中安置服务"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·集中安置服务"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安置点医疗服务",
+    "entity_type": "应急知识",
+    "aliases": [
+      "医疗点"
+    ],
+    "content": "安置点医疗服务：安置点配置基本医疗服务，对高龄、卧床等重点人员加强看护和巡诊。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：集中安置服务"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·集中安置服务"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202605/t20260509_602929.shtml",
+    "source_title": "关于切实做好受灾群众集中安置点管理服务工作的指导意见",
+    "publisher": "应急管理部",
+    "published_at": "2026-05-09",
+    "reviewed_at": "2026-11-12",
+    "applicability": "中国集中安置管理要点；不替代属地预案",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "安置消防巡查",
+    "entity_type": "应急知识",
+    "aliases": [
+      "安置点防火"
+    ],
+    "content": "安置消防巡查：检查明火、大功率电器和私拉电线等风险，保持疏散标识明确。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：集中安置服务"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：应急管理部·集中安置服务"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：心理与社会支持",
+    "entity_type": "专题",
+    "content": "地震应急专题：心理与社会支持。本专题包含：灾后心理反应、社区互助支持、心理急救培训、持续痛苦专业转介、原有精神疾病照护。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：世界卫生组织·心理与社会支持",
+    "entity_type": "参考来源",
+    "content": "参考机构：世界卫生组织；主题：心理与社会支持。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "灾后心理反应",
+    "entity_type": "应急知识",
+    "aliases": [
+      "灾后焦虑"
+    ],
+    "content": "灾后心理反应：灾后焦虑、悲伤和睡眠问题较常见，许多人会逐渐改善，不能仅据此诊断疾病。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：心理与社会支持"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：世界卫生组织·心理与社会支持"
+      },
+      {
+        "type": "关联知识",
+        "target": "社区互助支持",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "社区互助支持",
+    "entity_type": "应急知识",
+    "aliases": [
+      "邻里互助"
+    ],
+    "content": "社区互助支持：恢复亲友和社区支持，关注原有脆弱群体，减少社会隔离。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：心理与社会支持"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：世界卫生组织·心理与社会支持"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "心理急救培训",
+    "entity_type": "应急知识",
+    "aliases": [
+      "心理急救"
+    ],
+    "content": "心理急救培训：一线人员应接受心理急救培训，向急性痛苦中的人提供情绪与实际支持。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：心理与社会支持"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：世界卫生组织·心理与社会支持"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "持续痛苦专业转介",
+    "entity_type": "应急知识",
+    "aliases": [
+      "心理援助转介"
+    ],
+    "content": "持续痛苦专业转介：持续心理困扰明显影响生活时，应联系专业人员或受督导的服务人员。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：心理与社会支持"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：世界卫生组织·心理与社会支持"
+      },
+      {
+        "type": "关联知识",
+        "target": "原有精神疾病照护",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-in-emergencies",
+    "source_title": "Mental health in emergencies",
+    "publisher": "世界卫生组织",
+    "published_at": "2025-05-06",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众支持与转介；不用于诊断精神疾病",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "原有精神疾病照护",
+    "entity_type": "应急知识",
+    "aliases": [
+      "精神疾病连续照护"
+    ],
+    "content": "原有精神疾病照护：灾害中保障原有严重精神健康问题者的基本生活和持续医疗照护。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：心理与社会支持"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：世界卫生组织·心理与社会支持"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：沿海海啸避险",
+    "entity_type": "专题",
+    "content": "地震应急专题：沿海海啸避险。本专题包含：海啸自然警示、海啸撤向高处内陆、自然警示不必等通知、海啸远离水边、海啸持续危险。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国国家气象局·沿海海啸避险",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国国家气象局；主题：沿海海啸避险。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "海啸自然警示",
+    "entity_type": "应急知识",
+    "aliases": [
+      "海啸前兆"
+    ],
+    "content": "海啸自然警示：沿海强烈或持续地震、海面异常涨落或海洋巨响可能提示海啸风险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：沿海海啸避险"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国国家气象局·沿海海啸避险"
+      },
+      {
+        "type": "关联知识",
+        "target": "海啸撤向高处内陆",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "海啸撤向高处内陆",
+    "entity_type": "应急知识",
+    "aliases": [
+      "海啸怎么逃"
+    ],
+    "content": "海啸撤向高处内陆：海啸风险出现时，按本地疏散路线前往高地或远离海岸的内陆。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：沿海海啸避险"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国国家气象局·沿海海啸避险"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "自然警示不必等通知",
+    "entity_type": "应急知识",
+    "aliases": [
+      "等待海啸警报"
+    ],
+    "content": "自然警示不必等通知：官方通知可能来不及到达；出现明确自然警示时应立即采取避险行动。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：沿海海啸避险"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国国家气象局·沿海海啸避险"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "海啸远离水边",
+    "entity_type": "应急知识",
+    "aliases": [
+      "看海啸"
+    ],
+    "content": "海啸远离水边：海啸危险期间远离海滩、港湾和水道，不到岸边观看。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：沿海海啸避险"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国国家气象局·沿海海啸避险"
+      },
+      {
+        "type": "关联知识",
+        "target": "海啸持续危险",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.weather.gov/safety/tsunami-alerts",
+    "source_title": "Understanding Tsunami Alerts",
+    "publisher": "美国国家气象局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "沿海海啸风险区；不直接套用美国预警等级",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "海啸持续危险",
+    "entity_type": "应急知识",
+    "aliases": [
+      "海啸结束"
+    ],
+    "content": "海啸持续危险：危险海流可能持续较长时间，应关注官方更新，不把第一波结束当作安全信号。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：沿海海啸避险"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国国家气象局·沿海海啸避险"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：预警接收与行动",
+    "entity_type": "专题",
+    "content": "地震应急专题：预警接收与行动。本专题包含：手机预警功能设置、电视预警激活、广播预警接收、预警后因地制宜、强震结束有序转移。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：深圳市应急管理局转载公众指引·预警接收与行动",
+    "entity_type": "参考来源",
+    "content": "参考机构：深圳市应急管理局转载公众指引；主题：预警接收与行动。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "手机预警功能设置",
+    "entity_type": "应急知识",
+    "aliases": [
+      "手机地震预警"
+    ],
+    "content": "手机预警功能设置：按手机预警功能提示完成接收设置，震前熟悉提示方式。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：预警接收与行动"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：深圳市应急管理局转载公众指引·预警接收与行动"
+      },
+      {
+        "type": "关联知识",
+        "target": "预警后因地制宜",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "电视预警激活",
+    "entity_type": "应急知识",
+    "aliases": [
+      "电视预警"
+    ],
+    "content": "电视预警激活：电视预警按功能启动界面提示激活，不能默认所有电视都已开启。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：预警接收与行动"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：深圳市应急管理局转载公众指引·预警接收与行动"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "广播预警接收",
+    "entity_type": "应急知识",
+    "aliases": [
+      "预警渠道"
+    ],
+    "content": "广播预警接收：专用终端和广播等渠道可发布预警，公众应预先了解当地接收途径。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：预警接收与行动"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：深圳市应急管理局转载公众指引·预警接收与行动"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "预警后因地制宜",
+    "entity_type": "应急知识",
+    "aliases": [
+      "收到地震预警怎么办"
+    ],
+    "content": "预警后因地制宜：收到预警后按所在环境和个人条件迅速避险，听从现场组织指挥。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：预警接收与行动"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：深圳市应急管理局转载公众指引·预警接收与行动"
+      },
+      {
+        "type": "关联知识",
+        "target": "伏地遮挡抓牢",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+    "source_title": "地震预警信息公众使用指引（试行）全文发布",
+    "publisher": "深圳市应急管理局转载公众指引",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "按属地预警与现场条件行动；仅摘要已核对部分",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "强震结束有序转移",
+    "entity_type": "应急知识",
+    "aliases": [
+      "预警后疏散"
+    ],
+    "content": "强震结束有序转移：强烈震动结束后按指引转往安全位置，撤离不使用电梯。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：预警接收与行动"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：深圳市应急管理局转载公众指引·预警接收与行动"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：科学认知与辨谣",
+    "entity_type": "专题",
+    "content": "地震应急专题：科学认知与辨谣。本专题包含：精确地震预测局限、地震预测三要素、长期危险性非短期预报、动物异常不能可靠预测、余震预测是概率信息。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国USGS·科学认知与辨谣",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国USGS；主题：科学认知与辨谣。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "精确地震预测局限",
+    "entity_type": "应急知识",
+    "aliases": [
+      "能预测地震吗"
+    ],
+    "content": "精确地震预测局限：目前不能可靠地预先确定某次地震的准确时间、地点和震级。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：科学认知与辨谣"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国USGS·科学认知与辨谣"
+      },
+      {
+        "type": "关联知识",
+        "target": "长期危险性非短期预报",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "地震预测三要素",
+    "entity_type": "应急知识",
+    "aliases": [
+      "预测要素"
+    ],
+    "content": "地震预测三要素：判断声称的地震预测时，应区分时间、地点和震级是否明确，而非事后模糊匹配。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：科学认知与辨谣"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国USGS·科学认知与辨谣"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "长期危险性非短期预报",
+    "entity_type": "应急知识",
+    "aliases": [
+      "地震概率"
+    ],
+    "content": "长期危险性非短期预报：长期地震发生概率描述不等于某天必然发生地震的确定性预报。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：科学认知与辨谣"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国USGS·科学认知与辨谣"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "动物异常不能可靠预测",
+    "entity_type": "应急知识",
+    "aliases": [
+      "动物预报地震"
+    ],
+    "content": "动物异常不能可靠预测：动物行为变化与地震之间没有可重复验证的可靠预测对应关系。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：科学认知与辨谣"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国USGS·科学认知与辨谣"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-facts-earthquake-fantasy",
+    "source_title": "Earthquake Facts & Earthquake Fantasy",
+    "publisher": "美国USGS",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "科学认知，不包含实时地震预报",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "余震预测是概率信息",
+    "entity_type": "应急知识",
+    "aliases": [
+      "余震预报"
+    ],
+    "content": "余震预测是概率信息：余震预报描述概率和预期数量，不保证每一次余震的准确发生时间。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：科学认知与辨谣"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国USGS·科学认知与辨谣"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：应急物资配置",
+    "entity_type": "专题",
+    "content": "地震应急专题：应急物资配置。本专题包含：基础与扩充应急包、应急手电配置、口哨求救物资、应急保温物资、紧急联系卡。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：市场监管总局·应急物资配置",
+    "entity_type": "参考来源",
+    "content": "参考机构：市场监管总局；主题：应急物资配置。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "基础与扩充应急包",
+    "entity_type": "应急知识",
+    "aliases": [
+      "应急包分类"
+    ],
+    "content": "基础与扩充应急包：家庭应急包区分基础配置和按灾种扩充的配置，不同家庭可按风险选配。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：应急物资配置"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：市场监管总局·应急物资配置"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "应急手电配置",
+    "entity_type": "应急知识",
+    "aliases": [
+      "应急手电"
+    ],
+    "content": "应急手电配置：基础物资中包括照明用的多功能手电筒，采购后应了解使用方法。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：应急物资配置"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：市场监管总局·应急物资配置"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "口哨求救物资",
+    "entity_type": "应急知识",
+    "aliases": [
+      "求救口哨"
+    ],
+    "content": "口哨求救物资：应急物资可配求救口哨，便于在需要时发出声音信号。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：应急物资配置"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：市场监管总局·应急物资配置"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "应急保温物资",
+    "entity_type": "应急知识",
+    "aliases": [
+      "急救毯"
+    ],
+    "content": "应急保温物资：基础应急物资包含急救毯，用于紧急情况下的保温需求。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：应急物资配置"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：市场监管总局·应急物资配置"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.samr.gov.cn/xw/sj/art/2025/art_55d45bf6bc6648adb1328ec69daf556c.html",
+    "source_title": "市场监管总局（国家标准委）批准发布《家用防灾应急包》国家标准",
+    "publisher": "市场监管总局",
+    "published_at": "",
+    "reviewed_at": "2026-11-12",
+    "applicability": "家用防灾应急包标准发布介绍；不是完整标准清单",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "紧急联系卡",
+    "entity_type": "应急知识",
+    "aliases": [
+      "应急联系卡"
+    ],
+    "content": "紧急联系卡：应急包可保存紧急联系卡，方便设备不可用时获得联系信息。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：应急物资配置"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：市场监管总局·应急物资配置"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "专题：伤口防护与就医",
+    "entity_type": "专题",
+    "content": "地震应急专题：伤口防护与就医。本专题包含：伤口避免污水、伤口处理手卫生、小伤口清洁覆盖、伤口感染警示、污染伤口破伤风评估。",
+    "relationships": [
+      {
+        "type": "属于资料集",
+        "target": "地震应急知识导航"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "来源：美国CDC·伤口防护与就医",
+    "entity_type": "参考来源",
+    "content": "参考机构：美国CDC；主题：伤口防护与就医。引用链接见source_url。",
+    "relationships": []
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "伤口避免污水",
+    "entity_type": "应急知识",
+    "aliases": [
+      "伤口泡水"
+    ],
+    "content": "伤口避免污水：存在开放性伤口时避免接触洪水或污染积水，减少感染风险。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：伤口防护与就医"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·伤口防护与就医"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "伤口处理手卫生",
+    "entity_type": "应急知识",
+    "aliases": [
+      "伤口处理前洗手"
+    ],
+    "content": "伤口处理手卫生：处理伤口前清洁双手，尽可能使用一次性手套，避免手指直接接触伤口。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：伤口防护与就医"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·伤口防护与就医"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "小伤口清洁覆盖",
+    "entity_type": "应急知识",
+    "aliases": [
+      "小伤口清理"
+    ],
+    "content": "小伤口清洁覆盖：出血停止后，小伤口可用安全清水轻柔冲洗，再用清洁敷料覆盖。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：伤口防护与就医"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·伤口防护与就医"
+      },
+      {
+        "type": "关联知识",
+        "target": "伤口感染警示",
+        "properties": {
+          "basis": "编者主题导航，非新增因果事实"
+        }
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "伤口感染警示",
+    "entity_type": "应急知识",
+    "aliases": [
+      "伤口感染"
+    ],
+    "content": "伤口感染警示：伤口红肿、渗出、疼痛加重或伴发热，应及时就医。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：伤口防护与就医"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·伤口防护与就医"
+      }
+    ]
+  },
+  {
+    "dataset_id": "earthquake-emergency-20261112-v1",
+    "source_url": "https://www.cdc.gov/disasters/hurricanes/pdf/woundcare.pdf",
+    "source_title": "Emergency Wound Care After a Natural Disaster",
+    "publisher": "美国CDC",
+    "published_at": "2017-10-26",
+    "reviewed_at": "2026-11-12",
+    "applicability": "公众小伤口防护；严重伤情立即寻求专业医疗",
+    "content_kind": "人工整理摘要，非原文全文",
+    "entity_name": "污染伤口破伤风评估",
+    "entity_type": "应急知识",
+    "aliases": [
+      "破伤风评估"
+    ],
+    "content": "污染伤口破伤风评估：脏物刺伤、动物咬伤或异物嵌入等需就医；由医务人员评估破伤风免疫需求。",
+    "relationships": [
+      {
+        "type": "属于专题",
+        "target": "专题：伤口防护与就医"
+      },
+      {
+        "type": "参考来源",
+        "target": "来源：美国CDC·伤口防护与就医"
+      }
+    ]
+  }
+]
