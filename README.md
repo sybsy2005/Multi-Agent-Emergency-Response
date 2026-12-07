@@ -24,7 +24,7 @@
 ### RAG 知识库与混合检索
 
 1. **文档解析与分块。** 支持导入 Markdown、纯文本、文本型 PDF 和 Word（DOCX）。解析时识别标题、章节编号、段落和 Word 表格行，保留条款所属章节。长段落默认以 **360 个字符**为上限，优先在句末标点或换行处切分，其次选逗号、顿号或空白，必要时按长度截断。管理员也可选择定长切分。片段保存来源文件、章节路径及页码或段落位置，便于回查原文。[文档解析](rag/graph_import.py) · [分块实现](rag/professional.py)
-2. **三路召回。** 关键词检索采用 **BM25**，并对完整短语命中加分，适合查条款名称和专业术语。语义检索使用本地 **BGE 中文向量模型**编码问题和片段，通过 **Milvus** 按余弦相似度匹配不同表述。图谱检索使用 **Neo4j** 中的实体、别名和关系匹配职责、执行条件、回报对象等信息。
+2. **三路召回。** 关键词检索采用 **BM25**，并对完整短语命中加分，适合查条款名称和专业术语。语义检索使用用户配置的**向量模型**编码问题和片段，通过 **Milvus** 按余弦相似度匹配不同表述。图谱检索使用 **Neo4j** 中的实体、别名和关系匹配职责、执行条件、回报对象等信息。
 3. **排序融合与证据返回。** 三路结果通过**加权倒数排名融合（RRF）**合并。查询涉及职责、条件或流程时，提高图谱结果的权重。默认向网页查询返回 5 条结果、向岗位智能体返回 3 条，结果携带原文片段、出处和关联路径。向量服务不可用时，系统仍可使用关键词和图谱检索。[混合检索与排序](rag/knowledge_graph.py) · [检索参数](utils/knowledge_options.py)
 
 ### 后端、数据存储与前端
@@ -32,7 +32,7 @@
 | 模块 | 技术 | 项目中的用途 |
 |---|---|---|
 | Web 后端 | Python 3.13、`http.server` | 使用 `ThreadingHTTPServer` 处理并发请求，继承 `BaseHTTPRequestHandler` 实现 GET、POST 和 JSON 接口，提供研判、归档、配置和地图代理服务。[后端入口](webconsole/server.py) |
-| 模型接入 | Ollama、云端模型 API、ONNX Runtime | 聊天模型负责岗位研判与报告生成，支持本地或云端服务。默认配置使用 Ollama 运行 `qwen3-vl:8b`，本地 `bge-small-zh-v1.5` 通过 ONNX Runtime 生成检索向量。[模型接入](model/factory.py) |
+| 模型接入 | Ollama、云端模型 API、ONNX Runtime | 用户可以分别选择用于九个智能体研判的聊天模型和用于知识检索的向量模型。支持本机 Ollama 和云端模型 API，内置中文 BGE 使用 ONNX Runtime 生成向量。[模型接入](model/factory.py) |
 | 业务数据 | PostgreSQL、SQLite | PostgreSQL 通过 psycopg 存储事件台账、任务和回执。SQLite 保存本地账号、角色等管理数据。[事件存储](incidents/store.py) · [账号管理](webconsole/admin/accounts.py) |
 | 地图与可视化 | 原生 HTML/CSS/JavaScript、高德地图、Three.js | 指挥台展示设施、出入口和候选路线，结合道路封闭信息校验路径；知识库使用三维图谱浏览资料、条款与主题关系。[地图模块](frontend/static/map/) · [图谱前端](frontend/galaxy/) |
 
@@ -75,7 +75,7 @@
 | 一个岗位怎样研判 | [Agent](Agent/) 下按岗位名找实现，例如 [灾情感知](Agent/disaster_perception.py)。岗位提示词在 [Agent/prompts](Agent/prompts/)，可用工具登记在 [tools/langchain_tools.py](tools/langchain_tools.py)。 |
 | 演练、推演与轮次怎样管理 | [exercises/activities.py](exercises/activities.py) 管理活动、历史案例和归档，[exercises/quake_run.py](exercises/quake_run.py) 执行研判，[exercises/round_revision.py](exercises/round_revision.py) 处理补报后的修订。[exercises/cli.py](exercises/cli.py) 提供交互式研判。 |
 | 一份预案怎样被检索和引用 | [knowledge](knowledge/) 存原始资料；[rag](rag/) 负责文档解析、证据检索、Neo4j 图谱和 Milvus 向量索引。 |
-| 怎样切换模型 | [model/factory.py](model/factory.py) 建立聊天与向量模型客户端。 |
+| 怎样接入模型服务商 | [模型服务商定义](utils/model_profiles.py) 管理云端 API 地址和密钥环境变量，[模型工厂](model/factory.py) 根据当前配置建立聊天与向量模型客户端。 |
 | 报文和现场业务在哪里 | [incidents/report_input.py](incidents/report_input.py) 解析灾情输入。[incidents](incidents/) 管理事件、队伍、车辆、任务版本和回执。 |
 | 网页和接口在哪里 | [frontend/static](frontend/static/) 存页面、样式、脚本和静态资源。[webconsole/server.py](webconsole/server.py) 提供 HTTP 接口，[webconsole/assets.py](webconsole/assets.py) 把浏览器使用的资源地址映射到前端目录。 |
 | 账号、系统设置和地图服务在哪里 | [webconsole/admin](webconsole/admin/) 负责账号、验证码和系统设置，[webconsole/maps](webconsole/maps/) 负责地图代理、险情定位和疏散路线。 |
@@ -91,7 +91,21 @@
 | [shared](frontend/static/shared/)、[assets](frontend/static/assets/)、[vendor](frontend/static/vendor/) | 公共样式、报告排版、图片和第三方浏览器资源 |
 | [frontend/galaxy](frontend/galaxy/) | Galaxy View 适配与构建源码 |
 
-## 配置改哪里
+## 用户自定义模型
+
+管理员在 **系统设置 → 模型配置** 中分别配置聊天模型和向量模型。例如，可以让九个智能体使用云端聊天模型生成岗位报告，同时在本机完成知识库的向量检索。
+
+| 接入方式 | 如何配置 |
+|---|---|
+| 本机 Ollama | 填写本机服务地址（如 `http://127.0.0.1:11434`），选择该实例已安装的模型。聊天模型还可设置上下文长度和单次生成的 token 上限。 |
+| 云端聊天模型 | 选择阿里云百炼、DeepSeek、Kimi、智谱、火山方舟或硅基流动，填写账号可用的模型 ID 和 API Key。系统根据所选服务商连接对应的 API。 |
+| 知识库向量模型 | 可选择内置中文 BGE、本机 Ollama 向量模型，或通过百炼、智谱、硅基流动接入支持的向量模型。 |
+
+填写后点击**测试连接**检查当前配置，再点击**验证并启用**。新启用的聊天模型从下一轮研判起供八个专业岗位和总指挥共同使用。
+
+**服务商 API 地址**集中在 `utils/model_profiles.py` 的 `CLOUD_PROVIDERS` 中定义。例如，DeepSeek 的 `base_url` 为 `https://api.deepseek.com/v1`，硅基流动为 `https://api.siliconflow.cn/v1`。接入新的 OpenAI 兼容服务时，可在该表登记服务商名称、API 基础地址、密钥环境变量名和示例模型 ID，供配置页面选择。百炼通过 DashScope SDK 连接。[服务商定义](utils/model_profiles.py) · [接入实现](model/factory.py)
+
+## 项目配置
 
 | 文件 | 用途 |
 |---|---|
