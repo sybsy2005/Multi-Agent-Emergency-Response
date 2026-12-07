@@ -10,3 +10,4 @@ outputs/
 models/bge-small-zh-v1.5/
 .incident-local/
 /docs/
+/examples/

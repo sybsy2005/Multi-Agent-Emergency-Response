@@ -16,7 +16,7 @@
 | 账号、系统设置和地图服务在哪里 | [webconsole/admin](webconsole/admin/) 负责账号、验证码和系统设置，[webconsole/maps](webconsole/maps/) 负责地图代理、险情定位和疏散路线。 |
 | 日志、配置、密钥怎样读取 | [utils](utils/) 存各模块共用的读取、凭据和缓存代码。 |
 
-[examples](examples/) 存演练输入，`outputs/` 存报告和历史结果。`logs/` 是运行日志，`.incident-local/` 是这台机器的服务数据、账号和加密凭据。
+现场回执和东桥安置演练需在本机准备 `examples/field/` 和 `examples/placement/` 下的演练数据。`outputs/` 存报告和历史结果，`logs/` 存运行日志，`.incident-local/` 存这台机器的服务数据、账号和加密凭据。
 
 ### 前端目录
 
