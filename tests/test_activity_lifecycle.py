@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from uuid import uuid4
 from unittest.mock import patch
-from rag import activities,quake_run
+from exercises import activities,quake_run
 from rag.knowledge_graph import database
 
 
@@ -27,6 +27,24 @@ class ActivityLifecycleTest(unittest.TestCase):
             db.execute("INSERT INTO assessment_agent VALUES(?,?,?)",(key,"supervisor",
                        json.dumps(dict(name="总指挥",success=True,output="独立草案"))))
             db.execute("UPDATE assessment SET status='completed' WHERE id=?",(key,))
+
+    def test_map_keeps_staging_source_and_withdraws_it_on_a_move(self):
+        def report(message,previous="",**extra):
+            args=dict(city="广州市",message=message,previous=previous,request_id=uuid4().hex,**extra)
+            key=quake_run.launch_map("tester",args,0)["id"]
+            self.complete(key)
+            return key,quake_run.map_progress("tester",key,0)["options"]
+        site={"label":"园区","coordinates":"113.4,23.1"}
+        key,first=report("办公楼起火；消防救援队集结点：113.41,23.11",confirmed_site=site,
+                         confirmed_entrance="113.401,23.101")
+        self.assertEqual(first["pickup"]["source"],"高德目录入口")
+        self.assertEqual(first["assembly"]["source"],"现场报文")
+        key,updated=report("接应点改为东门，坐标113.403,23.102",key,options=first)
+        self.assertEqual(updated["assembly"],first["assembly"])
+        self.assertEqual(updated["pickup"]["label"],"东门")
+        key,moved=report("救援队集结点改为西门，坐标待核",key,options=updated)
+        self.assertNotIn("assembly",moved)
+        self.assertEqual(moved["pickup"],updated["pickup"])
 
     def test_staged_evidence_and_atomic_archive(self):
         first= self.request()

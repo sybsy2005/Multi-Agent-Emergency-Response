@@ -6,6 +6,7 @@ from itertools import combinations
 from shapely.geometry import LineString, MultiLineString, Point
 from shapely.ops import linemerge
 from incidents.situation import affected_routes
+from incidents.response_points import STATIONS, matches_station, team_marker
 from tools.amap_services import detail_place
 from tools.observations import coordinate, matches_destination, route_evidence
 
@@ -72,7 +73,7 @@ def plan_routes(call, info, coordinates, *, detail=detail_place, trace=None):
                 distance = float(p["distance"])
             except (KeyError,ValueError,TypeError):
                 continue
-            match = (open_space(p) if kind=="assembly" else
+            match = (matches_station(kind,p) if kind in STATIONS else open_space(p) if kind=="assembly" else
                      matches_destination("伤员转运" if kind=="hospital" else "群众疏散",p))
             if not match or not 0<=distance<=radius:
                 continue
@@ -242,9 +243,22 @@ def plan_routes(call, info, coordinates, *, detail=detail_place, trace=None):
             if kind=="hospital" and "拒收医院名称待核" in scope.get("refused",{}):
                 reason="请先确认拒收方名称及替代医院接诊回执"
             routes[purpose]=dict(status="unknown",reason=reason)
+    station_center=coordinate(site.get("coordinates")) or coordinate(info.get("rescue_origin_coordinates"))
+    if station_center:
+        for kind,label in STATIONS.items():
+            for radius in scope.get("hospital_rings",[2000,6000]):
+                places,ok=search(label,kind,radius,station_center)
+                trace.append(dict(purpose=label,reason="查找可联络的支援站点",radius_m=radius,keywords=[label],centers=[station_center],
+                                  outcome=f"匹配到{len(places)}处，队伍和车辆状态待调度回报" if ok else "地图服务未返回有效回执"))
+                if places or not ok:
+                    break
     assembly=coordinate(info.get("team_origin_coordinates"))
     if assembly:
-        r=candidate("救援进场",{"coordinates":assembly,"label":"救援队集结点"},
+        point=team_marker({**(info.get("team_staging") or {}),"coordinates":assembly})
+        label=point["name"]
+        catalog["team_staging",assembly,label]=point
+    if assembly and coordinate(info.get("rescue_origin_coordinates")) and not info.get("pickup_is_map_entrance"):
+        r=candidate("救援进场",{"coordinates":assembly,"label":label},
                     dict(name=pickup["label"],kind="ingress",coordinates=origin),origin,"driving")
         routes["救援进场"]=r
     else:

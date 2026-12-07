@@ -9,7 +9,7 @@ from graph.nodes import _agent_instances
 from graph.state import create_initial_state
 from incidents.search_scope import derive_scope, locate_damage_areas
 from incidents.situation import derive
-from main import parse_input
+from incidents.report_input import parse_input
 
 
 POINT="113.400000,23.100000"
@@ -33,6 +33,8 @@ class IncidentSearchTests(unittest.TestCase):
                             places=[("近邻医院","综合医院",900,"113.405,23.1")]
                             if params["radius"]>=6000:
                                 places.append(("远端医院","综合医院",5400,"113.450,23.1"))
+                        elif keyword=="消防救援站":places=[("演练消防救援站","公检法机构;消防机关",800,"113.402,23.100")]
+                        elif keyword=="急救站":places=[("演练急救站","医疗保健服务;急救中心",500,"113.403,23.100")]
                         elif keyword=="加油站":places=[("目录样例加油站","加油站",450,"113.402,23.100")]
                         elif keyword=="储存区":places=[("邻近仓储点","仓储",200,"113.401,23.100")]
                         else:places=[]
@@ -60,7 +62,7 @@ class IncidentSearchTests(unittest.TestCase):
     def test_floor_fire_adds_targeted_investigation_only_after_exposure(self):
         first="演练大厦八楼起火，大量人员被困。"
         initial,calls=self.exercise([first])
-        self.assertEqual({p["keywords"] for _,n,p in calls if n=="poi_search"},{"医院"})
+        self.assertEqual({p["keywords"] for _,n,p in calls if n=="poi_search"},{"医院","消防救援站","急救站"})
         self.assertFalse(any(n=="danger_zone_search" for _,n,_ in calls))
         self.assertIn("起火楼层",initial["final_output"])
         self.assertNotIn("加油站",initial["final_output"])
@@ -76,6 +78,9 @@ class IncidentSearchTests(unittest.TestCase):
         first="演练园区发生七级地震。"
         initial,calls=self.exercise([first])
         first_path=initial["agent_results"]["path_planning"]["data"]["routes"]["伤员转运"]
+        facilities=initial["agent_results"]["path_planning"]["data"]["facilities"]
+        self.assertIn(("fire_station","演练消防救援站"),[(p["kind"],p["name"]) for p in facilities])
+        self.assertIn(("ems_station","演练急救站"),[(p["kind"],p["name"]) for p in facilities])
         self.assertEqual(first_path["facility"],"近邻医院")
         self.assertTrue(any(n=="poi_search" and p["keywords"]=="加油站" for _,n,p in calls))
         self.assertNotIn("目录样例加油站",initial["final_output"])

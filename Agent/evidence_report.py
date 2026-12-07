@@ -5,6 +5,7 @@ from time import perf_counter
 
 from rag.retrieval_trace import active
 from rag.professional import agent_scope
+from utils.agent_profiles import role_prompt
 
 
 # The field reassessment interface uses these labels for its read-only review.
@@ -27,6 +28,7 @@ def track_evidence(process):
         # Cached model/tool clients can be shared. Observations belong to this branch only.
         agent = copy(instance)
         agent._current_state = state
+        agent.prompt_text = role_prompt(agent.prompt_text, state, agent.agent_name)
         path = state.get("agent_results", {}).get("path_planning", {}).get("data", {})
         audit = agent._report_run = {"calls": [], "routes": path.get("routes", {}), "search_trace":[]}
         audit.update(queries=[],proofs={},citations=[])
@@ -63,13 +65,38 @@ def track_evidence(process):
         result.data["knowledge_trace"]={k:audit[k] for k in ("queries","proofs","citations")}
         result.data["knowledge_trace"]["professional_review"]=audit.get("professional_review",{})
         result.data["brief_runtime"]=audit.get("runtime")
+        result.data["model_timing"]=audit.get("model_timing",{})
         result.data["action_evidence"]=audit.get("action_evidence",[])
         result.data["elapsed_s"]=round(perf_counter()-started,3)
         result.data["verification_priorities"] = audit.get("priorities", [])
         result.data["route_evidence"] = audit["routes"]
         result.data["tool_evidence"] = [
-            {"tool": n, "source": r["source"], "success": r["success"], "cached": r["cached"]}
+            {"tool": n, "source": r["source"], "success": r["success"], "cached": r["cached"],
+             "seconds":r.get("seconds",0),"cache_layer":r.get("cache_layer")}
             for n, _, r in audit["calls"]
         ]
         return result
     return wrapped
+
+
+@track_evidence
+def revise_road_opinion(agent,state):
+    from Agent.base_agent import AgentResult
+    from langchain_core.messages import HumanMessage,SystemMessage
+    from exercises.round_revision import active_revision
+    revision=active_revision.get()
+    name=agent.agent_name
+    prior=revision["agents"][name]
+    data=dict(prior.get("snapshot_data",{}))
+    if name=="path_planning":
+        agent._report_run["map_data"]=revision["map"]
+        agent._report_run["routes"]=revision["map"]["routes"]
+    try:
+        upstream=state.get("agent_results",{}).get("path_planning",{}).get("output","")
+        task=("依据本轮道路回报修订本岗完整意见，注明改变、继续有效的安排和待核条件。\n"
+              +revision["summary"]+"\n本岗上一版意见：\n"+prior["output"])
+        if upstream:task+="\n本轮路径岗意见：\n"+upstream
+        output=agent.invoke_model([SystemMessage(content=agent.prompt_text),HumanMessage(content=task)])
+        return AgentResult(True,name,output,data)
+    except Exception as exc:
+        return AgentResult(False,name,"",data,error=str(exc))

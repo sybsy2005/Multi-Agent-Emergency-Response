@@ -54,8 +54,16 @@ def get_agent_instance(agent_name: str) -> BaseAgent:
 def _execute_agent(agent_name: str, state: AgentState) -> AgentResult:
     """执行单个Agent并返回结果"""
     if state["disaster_info"].get("historical_clock"):
-        from rag.activities import historical_reply
+        from exercises.activities import historical_reply
         return historical_reply(agent_name,state)
+    from exercises.round_revision import active_revision
+    revision=active_revision.get()
+    if revision and agent_name not in revision["roles"]:
+        prior=revision["agents"][agent_name]
+        data=dict(prior.get("snapshot_data",{}))
+        data.update({k:prior[k] for k in ("routes","route_receipts","facilities","map_focus","route_conflicts") if k in prior})
+        data["inherited_from"]=prior.get("inherited_from") or revision["previous"]
+        return AgentResult(True,agent_name,prior["output"],data)
     agent = get_agent_instance(agent_name)
     if not agent:
         return AgentResult(
@@ -68,6 +76,9 @@ def _execute_agent(agent_name: str, state: AgentState) -> AgentResult:
         )
     
     
+    if revision and revision.get("road_update") and agent_name!="supervisor":
+        from Agent.evidence_report import revise_road_opinion
+        return revise_road_opinion(agent,state)
     return agent.process(state)
 
 

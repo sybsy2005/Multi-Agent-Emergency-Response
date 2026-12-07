@@ -52,6 +52,7 @@ class WeatherInput(BaseModel):
 class RoutePlanningInput(BaseModel):
     mode: str = "driving"
     raw: bool = False
+    refresh: bool = False
     """路径规划工具输入"""
     origin: str = Field(description="起点坐标或地址，格式：经度,纬度 或 地址文本")
     destination: str = Field(description="终点坐标或地址，格式：经度,纬度 或 地址文本")
@@ -303,14 +304,14 @@ class RoutePlanningTool(BaseTool):
         super().__init__()
         self._tool = _AmapTool()
     
-    def _run(self, origin: str, destination: str, raw: bool = False, mode: str = "driving"):
+    def _run(self, origin: str, destination: str, raw: bool = False, mode: str = "driving", refresh: bool = False):
         """执行路径规划（带缓存）"""
         from tools.observations import coordinate, route_evidence
         if not coordinate(origin) or not coordinate(destination) or coordinate(origin) == coordinate(destination):
             return "路径规划失败：起终点必须是不同的有效坐标"
         try:
             # 检查缓存
-            cached = _cache_get(self.name, raw=raw, origin=origin, destination=destination, mode=mode)
+            cached = None if refresh else _cache_get(self.name, raw=raw, origin=origin, destination=destination, mode=mode)
             if cached is not None:
                 logger.info(f"[RoutePlanningTool] 缓存命中: {origin} -> {destination}")
                 return cached
@@ -325,6 +326,7 @@ class RoutePlanningTool(BaseTool):
                 if checked["status"] != "map_candidate":
                     return f"路径规划失败：{checked['reason']}"
                 if raw:
+                    _cache_set(self.name,data,ttl=self.cache_ttl,raw=True,origin=origin,destination=destination,mode=mode)
                     return data
                 output = f"【地图候选路线｜现场通行待核实】\n"
                 output += f"总距离：{data.get('distance')}米 ({int(data.get('distance', 0))/1000:.1f}公里)\n"
@@ -681,7 +683,10 @@ class KnowledgeSearchTool(BaseTool):
             store_key=(neo4j_store.uri(),neo4j_store.database_name(),neo4j_store.space()) if neo4j_store.enabled() else "sqlite"
             vector_key=(milvus_store.uri(),milvus_store.collection(encoder(rag_conf))) if neo4j_store.enabled() else None
             from rag.editions import today
-            provider = ("edition-v1",today(),store_key,vector_key,encoder(rag_conf),version(),event_id,relation,cutoff)
+            from utils.knowledge_options import options
+            search_cfg=options(rag_conf)
+            provider = ("edition-v1",today(),store_key,vector_key,encoder(rag_conf),version(),event_id,relation,cutoff,
+                        search_cfg["vector_min_score"],search_cfg["max_paths"])
             from rag.retrieval_trace import active
             cached = None if active.get() is not None else _cache_get(self.name, query=query, k=k, provider=provider)
             if cached is not None:

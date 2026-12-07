@@ -8,6 +8,7 @@ import re
 import unicodedata
 from zipfile import ZipFile,BadZipFile
 from rag import professional as norms
+from utils.knowledge_options import DEFAULTS
 
 LIMIT=3*1024*1024
 TERMS=("洪水","地震","台风","滑坡","火灾","危险化学品","现场指挥部","应急指挥机构","避难场所",
@@ -18,7 +19,7 @@ def clean_name(s):
     if not isinstance(s,str) or not s.strip() or len(s)>200:raise ValueError("实体、文件或关系名称无效")
     return unicodedata.normalize("NFKC",s.strip())
 
-def parse(name,raw,*,professional=True,profile=None):
+def parse(name,raw,*,professional=True,profile=None,chunk_chars=DEFAULTS["chunk_chars"],chunk_mode=DEFAULTS["chunk_mode"]):
     name=clean_name(name)
     if any(c in name for c in ('/','\\','\0')) or len(raw)>LIMIT:raise ValueError("文件名无效或超过 3 MiB")
     suffix=Path(name).suffix.lower()
@@ -43,7 +44,9 @@ def parse(name,raw,*,professional=True,profile=None):
         if not content.strip():raise ValueError("存在空的证据正文")
         first=None
         modern=professional and unstructured
-        parts=norms.spans(content) if modern else ((i,content[i:i+360]) for i in range(0,len(content),360))
+        limit=chunk_chars if modern else 360
+        parts=(norms.spans(content,limit) if modern and chunk_mode=="sentence" else
+               ((i,content[i:i+limit]) for i in range(0,len(content),limit)))
         for start,quote in parts:
             key=f"{name}\0{digest}\0{len(chunks)}"
             if modern:key+=f"\0{norms.SCHEMA}\0{loc}\0{start}\0{quote}"
@@ -163,7 +166,7 @@ def parse(name,raw,*,professional=True,profile=None):
                     owner=node(f"section:{name}:{loc}",title,"章节" if level==1 else "条款")
                     hierarchy[level]=(owner,title)
                 meta=dict({"source_title":name},**scoped)
-                meta.update(source_profile=scoped,professional_schema=norms.SCHEMA,
+                meta.update(source_profile=scoped,professional_schema=norms.SCHEMA,chunk_policy=[chunk_mode,chunk_chars],
                           section_path=" / ".join(h[1] for h in hierarchy.values()),content_kind="专业资料")
                 begin=len(chunks)
                 first=passage(owner,loc,content,meta)

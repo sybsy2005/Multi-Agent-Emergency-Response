@@ -84,5 +84,5 @@ def generate(cfg,messages,schema=None,*,budget=None):
             else:
                 result=response.json()
     # Never turn private reasoning into a final answer or retain it in traces.
-    meta={k:result.get(k) for k in ("model","done_reason","prompt_eval_count","eval_count","eval_duration")}
+    meta={k:result.get(k) for k in ("model","done_reason","prompt_eval_count","eval_count","eval_duration","prompt_eval_duration","load_duration","total_duration")}
     return result.get("response",""),meta

@@ -1,13 +1,13 @@
 # RAG相关提示词
-rag_summarize_prompt_path: "prompts/rag_summarize.txt"
+rag_summarize_prompt_path: "rag/prompts/rag_summarize.txt"
 
 # Agent提示词配置
-supervisor_prompt_path: "prompts/agent_supervisor.txt"
-disaster_perception_prompt_path: "prompts/agent_disaster_perception.txt"
-personnel_location_prompt_path: "prompts/agent_personnel_location.txt"
-risk_assessment_prompt_path: "prompts/agent_risk_assessment.txt"
-resource_scheduling_prompt_path: "prompts/agent_resource_scheduling.txt"
-path_planning_prompt_path: "prompts/agent_path_planning.txt"
-medical_rescue_prompt_path: "prompts/agent_medical_rescue.txt"
-evacuation_guidance_prompt_path: "prompts/agent_evacuation_guidance.txt"
-communication_support_prompt_path: "prompts/agent_communication_support.txt"
+supervisor_prompt_path: "Agent/prompts/agent_supervisor.txt"
+disaster_perception_prompt_path: "Agent/prompts/agent_disaster_perception.txt"
+personnel_location_prompt_path: "Agent/prompts/agent_personnel_location.txt"
+risk_assessment_prompt_path: "Agent/prompts/agent_risk_assessment.txt"
+resource_scheduling_prompt_path: "Agent/prompts/agent_resource_scheduling.txt"
+path_planning_prompt_path: "Agent/prompts/agent_path_planning.txt"
+medical_rescue_prompt_path: "Agent/prompts/agent_medical_rescue.txt"
+evacuation_guidance_prompt_path: "Agent/prompts/agent_evacuation_guidance.txt"
+communication_support_prompt_path: "Agent/prompts/agent_communication_support.txt"

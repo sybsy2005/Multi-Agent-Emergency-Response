@@ -4,23 +4,40 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
 import mimetypes
-from pathlib import Path
 import secrets
 from urllib.parse import urlsplit,parse_qs
 from uuid import UUID
 
 from incidents import store
-from webconsole import accounts,settings
+from webconsole.admin import accounts,settings
+from utils.knowledge_options import options as knowledge_options
+from webconsole.assets import ASSETS, STATIC
 
-STATIC=Path(__file__).with_name("static")
-ASSETS={"/":"index.html","/app.js":"app.js","/kb.js":"kb.js","/kb.css":"kb.css","/style.css":"style.css","/district.png":"district.png"}
-ASSETS["/reviews.js"]="reviews.js"
-ASSETS["/signoff.js"]="signoff.js"
-for asset in ("city-map.html", "city-map.css", "city-map.js", "map-assessment.js", "map-cities.json",
-              "map-view.js","map-tools.js","site-dialog.js","activity-scenes.webp","report-text.js",
-              "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"):
-    ASSETS["/" + asset] = asset
 class Unauthorized(Exception):pass
+
+
+def authorize(user,path,post):
+    if path in ("/api/logout","/api/password"):return
+    if user["must_change"]:raise PermissionError("请先修改临时密码")
+    if user["role"]=="admin":return
+    grants=user["permissions"]
+    if path=="/api/models" and not post and any(p.startswith("settings.") for p in grants):return
+    if path.startswith("/api/knowledge/"):
+        action=path.removeprefix("/api/knowledge/")
+        if action=="reindex":required="settings.knowledge"
+        elif action=="delete":required="knowledge.delete"
+        elif post or action in ("source","export"):required="knowledge.edit"
+        else:required="knowledge.view"
+    elif path.startswith("/api/models/"):required="settings.models"
+    elif path=="/api/settings/agent":required="settings.agents"
+    elif path=="/api/settings/knowledge":required="settings.knowledge"
+    elif path=="/api/assessments/quake":required="accounts.admin"
+    elif path=="/api/activities/archive" or path.startswith(("/api/assessment","/api/signoff/")):required="archive.view"
+    elif path.startswith("/api/activities/"):required="activity.run" if post else "map.view"
+    elif path in ("/api/map-assessment","/api/map-decision-review") and post:required="activity.run"
+    elif path.startswith(("/api/map-","/_AMapService/")) or path in ("/api/overview","/api/event"):required="map.view"
+    else:raise PermissionError("此操作仅系统管理员可用")
+    if required not in grants:raise PermissionError("当前角色没有此操作权限")
 
 def overview():
     with store.connect() as db:
@@ -62,7 +79,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy","strict-origin-when-cross-origin" if urlsplit(self.path).path=="/city-map.html" else "no-referrer")
         map_frame = urlsplit(self.path).path == "/city-map.html"
         images = "'self' data: https://tile.openstreetmap.org" if map_frame else "'self' data:"
-        ancestors = "'self'" if map_frame else "'none'"
+        galaxy_frame = urlsplit(self.path).path == "/galaxy-view.html"
+        ancestors = "'self'" if map_frame or galaxy_frame else "'none'"
         policy=f"default-src 'self'; script-src 'self'; style-src 'self'; img-src {images}; frame-ancestors {ancestors}; base-uri 'none'; form-action 'self'"
         if map_frame:
             hosts="https://*.amap.com https://*.autonavi.com"
@@ -77,9 +95,11 @@ class Handler(BaseHTTPRequestHandler):
         if host not in {f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"}:
             raise PermissionError("仅接受本机访问")
         post=self.command=="POST";url=urlsplit(self.path);path=url.path
+        if path.startswith("/api/_AMapService/"):
+            path=path.removeprefix("/api")
         if not post and path in ASSETS:
             f=STATIC/ASSETS[path]
-            return self.send(200,f.read_bytes(),{".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".html":"text/html; charset=utf-8",".png":"image/png",".webp":"image/webp",".json":"application/json; charset=utf-8"}[f.suffix])
+            return self.send(200,f.read_bytes(),{".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".html":"text/html; charset=utf-8",".png":"image/png",".webp":"image/webp",".json":"application/json; charset=utf-8",".txt":"text/plain; charset=utf-8"}[f.suffix])
         jar=SimpleCookie();jar.load(self.headers.get("Cookie",""));tok=jar["desk_session"].value if "desk_session" in jar else ""
         browser=jar["desk_browser"].value if "desk_browser" in jar else ""
         user=accounts.identity(tok)
@@ -88,8 +108,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("Origin")!=f"http://{host}":raise PermissionError("请求来源不匹配")
             if path.startswith("/api/knowledge/"):
                 if not user:raise Unauthorized()
-                if user["role"]!="admin" or not secrets.compare_digest(self.headers.get("X-CSRF",""),user["csrf"]):
-                    raise PermissionError("资料管理需要管理员有效会话")
+                if not secrets.compare_digest(self.headers.get("X-CSRF",""),user["csrf"]):
+                    raise PermissionError("会话校验失败")
+                authorize(user,path,post)
             size=int(self.headers.get("Content-Length","0"))
             cap=4*1024*1024+4096 if path in ("/api/knowledge/preview","/api/knowledge/commit") else 16384
             if not 0<size<=cap or self.headers.get_content_type()!="application/json":raise ValueError("请求格式无效")
@@ -108,23 +129,24 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200,{"ok":True},cookie=f"desk_session={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={accounts.TTL}")
         if not user:raise Unauthorized()
         if post and not secrets.compare_digest(self.headers.get("X-CSRF",""),user["csrf"]):raise PermissionError("会话校验失败")
-        if path.startswith("/api/_AMapService/") and not post:
-            from webconsole.map_services import sdk_proxy
-            return self.send(*sdk_proxy(path.removeprefix("/api/_AMapService"),url.query,"http://"+host))
+        authorize(user,path,post)
+        if path.startswith("/_AMapService/") and not post:
+            from webconsole.maps.map_services import sdk_proxy
+            return self.send(*sdk_proxy(path.removeprefix("/_AMapService"),url.query,"http://"+host))
         if not post and path=="/api/map-config":
-            from webconsole.map_services import js_config
+            from webconsole.maps.map_services import js_config
             cfg=js_config()
             return self.send(200,dict(key=cfg.get("js_key","") if cfg.get("security_js_code") else "",
                                       terrain=cfg.get("terrain") is True))
         if post and path=="/api/map-tools":
-            from webconsole.map_services import operation
+            from webconsole.maps.map_services import operation
             return self.send(200,operation(data))
         if not post and path=="/api/map-static":
-            from webconsole.map_services import static_map
+            from webconsole.maps.map_services import static_map
             p=parse_qs(url.query)
             routes={}
             if p.get("run"):
-                from rag.quake_run import map_progress
+                from exercises.quake_run import map_progress
                 routes=map_progress(user["name"],p["run"][0],self.server.server_port)["routes"]
             return self.send(200,*static_map(p["location"][0],p.get("zoom",["14"])[0],routes))
         if post and path=="/api/logout":
@@ -134,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
         if not post and path=="/api/overview":return self.send(200,overview())
         if not post and path=="/api/event":return self.send(200,detail(UUID(parse_qs(url.query)["id"][0])))
         if path.startswith("/api/activities/"):
-            from rag import activities
+            from exercises import activities
             action=path.rsplit("/",1)[-1]
             owner=user["name"]
             if post and action=="create":return self.send(200,activities.create(owner,data))
@@ -146,21 +168,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200,activities.archive(owner,params.get("kind",["exercise"])[0],params.get("id",[None])[0]))
             raise ValueError("活动操作无效")
         if not post and path=="/api/map-districts":
-            from webconsole.map_services import districts
+            from webconsole.maps.map_services import districts
             return self.send(200,districts())
         if not post and path=="/api/map-markers":
-            from rag import quake_run
+            from exercises import quake_run
             return self.send(200,quake_run.map_markers(user["name"],parse_qs(url.query).get("id",[""])[0]))
         if post and path=="/api/map-evacuation":
-            from rag.quake_run import map_markers
-            from webconsole.evacuation import plan
+            from exercises.quake_run import map_markers
+            from webconsole.maps.evacuation import plan
             reports=map_markers(user["name"],data.get("id",""))
             return self.send(200,plan(reports,data.get("report"),data.get("origin")))
         if post and path=="/api/map-decision-review":
-            from rag.quake_run import review_decision
+            from exercises.quake_run import review_decision
             return self.send(200,review_decision(user["name"],data["id"],data["decision"],data["disposition"]))
         if path=="/api/map-assessment":
-            from rag import quake_run
+            from exercises import quake_run
             if post:
                 result=quake_run.launch_map(user["name"],data,self.server.server_port)
                 return self.send(200 if result.get("needs_site") else 202,result)
@@ -175,7 +197,7 @@ class Handler(BaseHTTPRequestHandler):
             day=date.fromisoformat(params["policy_on"][0]) if "policy_on" in params else None
             return self.send(200,SupervisorAgent.review_signoff(UUID(params["order"][0]),policy_on=day).data["signoff"])
         if path in {"/api/assessments","/api/assessment","/api/assessment/proof","/api/assessments/quake"}:
-            from rag import quake_run
+            from exercises import quake_run
             params={k:v[0] for k,v in parse_qs(url.query).items()}
             if not post:
                 if path=="/api/assessments":return self.send(200,quake_run.runs(user["name"]))
@@ -198,12 +220,15 @@ class Handler(BaseHTTPRequestHandler):
                     for d in info["documents"]:
                         if d["name"] in states:d.update(states[d["name"]])
                     return self.send(200,info)
+                if action=="galaxy":return self.send(200,kg.galaxy())
+                if action=="changes":return self.send(200,kg.change_history())
                 if action=="editions":return self.send(200,kg.edition_review(params.get("day"),params.get("document_id","")))
                 if action=="graph":return self.send(200,kg.graph(params.get("doc",""),params.get("q",""),params.get("focus",""),
+                    limit=None if params.get("view")=="galaxy" and params.get("focus") else 48,
                     professional_only=params.get("scope")=="professional"))
                 if action=="proof":return self.send(200,kg.proof(params["id"]))
                 if action=="edge-evidence":return self.send(200,kg.edge_evidence(params["src"],params["rel"],params["dst"]))
-                if action=="search":return self.send(200,kg.search(params["q"],5,event=params.get("event",""),
+                if action=="search":return self.send(200,kg.search(params["q"],knowledge_options(kg.rag_conf)["query_top_k"],event=params.get("event",""),
                     relation=params.get("relation",""),cutoff=params.get("cutoff","")))
                 if action=="policies":
                     with store.connect() as db:
@@ -212,7 +237,6 @@ class Handler(BaseHTTPRequestHandler):
                             JOIN incident_ops.policy_clause c ON a.generation=c.generation
                             ORDER BY a.catalog,c.edition DESC,c.clause""").fetchall()
                     return self.send(200,rows)
-            if user["role"]!="admin":raise PermissionError("需要管理员权限")
             if post and action in ("adjudicate","adjudication-replay"):
                 from rag import adjudication
                 if action=="adjudication-replay":return self.send(200,adjudication.replay(data["decision"],user["name"]))
@@ -221,23 +245,41 @@ class Handler(BaseHTTPRequestHandler):
             if not post and action=="export":return self.send(200,kg.export_neo4j())
             if not post and action=="source":
                 row=kg.document(params["name"],raw=True)
-                if not row:raise ValueError("未找到资料")
+                if not row or row["deleted"]:raise ValueError("未找到资料")
                 return self.send(200,{"file":base64.b64encode(row["raw"]).decode(),"version":row["version"],
                     "profile":kg.source_meta(params["name"]).get("source_profile",{})})
             if post and action in ("preview","commit"):
                 raw=base64.b64decode(data["file"],validate=True)
                 scope=dict(event=data.get("event"),as_of=data.get("as_of"),profile=data.get("profile"))
-                return self.send(200,kg.preview(data["name"],raw,**scope) if action=="preview" else
+                return self.send(200,kg.preview(data["name"],raw,review=True,**scope) if action=="preview" else
                                  kg.commit(data["name"],raw,data["expected"],data["sha"],token=data.get("token"),
-                                           selected=data.get("selected"),**scope))
+                                           selected=data.get("selected"),actor=user["name"],
+                                           resolutions=data.get("resolutions"),review_day=data.get("review_day"),
+                                           chunk_policy=data.get("chunk_policy"),**scope))
             if post and action=="toggle":
-                return self.send(200,kg.toggle(data["name"],data["expected"],data["active"]))
+                return self.send(200,kg.toggle(data["name"],data["expected"],data["active"],actor=user["name"]))
+            if post and action=="delete":
+                return self.send(200,kg.toggle(data["name"],data["expected"],False,deleted=True,actor=user["name"]))
             if post and action=="reindex":return self.send(200,{"updated":kg.rebuild(force=True)})
-        if user["role"]!="admin":raise PermissionError("需要管理员权限")
-        if not post and path=="/api/models":return self.send(200,settings.public())
-        if not post and path=="/api/accounts":return self.send(200,accounts.manage("list",{},user["name"]))
-        if post and path=="/api/accounts":return self.send(200,accounts.manage("create",data,user["name"]))
-        if post and path=="/api/accounts/status":return self.send(200,accounts.manage("status",data,user["name"]))
+        if not post and path=="/api/models":
+            profile=settings.public()
+            if user["role"]!="admin":
+                groups={"settings.models":("chat","embedding","providers"),"settings.agents":("agents","agent_text_limit"),
+                        "settings.knowledge":("knowledge",)}
+                profile={k:profile[k] for k in ["revision",*(k for grant,keys in groups.items() if grant in user["permissions"] for k in keys)]}
+            return self.send(200,profile)
+        if post and path=="/api/settings/knowledge":return self.send(200,settings.apply_knowledge(data))
+        if post and path=="/api/settings/agent":return self.send(200,settings.apply_agent(data))
+        if path=="/api/accounts" or path.startswith("/api/accounts/"):
+            routes={(False,"/api/accounts"):"list",(True,"/api/accounts"):"create",
+                    (False,"/api/accounts/roles"):"roles",(True,"/api/accounts/roles"):"save-role",
+                    (True,"/api/accounts/roles/delete"):"delete-role",
+                    (False,"/api/accounts/audit"):"audit",(True,"/api/accounts/status"):"status",
+                    (True,"/api/accounts/role"):"role",(True,"/api/accounts/reset"):"reset"}
+            action=routes.get((post,path))
+            if not action:return self.send(405,{"error":"账号操作无效"})
+            payload=data if post else {k:v[0] for k,v in parse_qs(url.query).items()}
+            return self.send(200,accounts.manage(action,payload,user["name"],tok))
         if post and path=="/api/models/list":return self.send(200,{"models":settings.installed(data["endpoint"])})
         if post and path in ("/api/models/test","/api/models/apply"):
             return self.send(200,settings.apply(data,path.endswith("/apply")))

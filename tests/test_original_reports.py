@@ -9,7 +9,7 @@ from Agent.base_agent import BaseAgent
 from graph.graph import create_emergency_response_graph_v2
 from graph.nodes import _agent_instances
 from graph.state import create_initial_state
-from rag.quake_run import NAMES
+from exercises.quake_run import NAMES
 
 
 class OriginalReportsTest(unittest.TestCase):
@@ -54,7 +54,7 @@ class OriginalReportsTest(unittest.TestCase):
         local.invoke.assert_called_once_with(messages)
 
     def test_draft_publishes_model_bodies_and_passes_all_eight_to_supervisor(self):
-        prompt_dir = Path(__file__).resolve().parents[1] / "prompts"
+        prompt_dir = Path(__file__).resolve().parents[1] / "Agent" / "prompts"
         roles = {(prompt_dir / f"agent_{role}.txt").read_text(encoding="utf-8"): role
                  for role in NAMES}
         reports = {role: f"{role}报告\n" + "岗位意见" * 520 + f"\n{role}结尾" for role in NAMES}

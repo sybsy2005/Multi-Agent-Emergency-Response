@@ -1,0 +1,23 @@
+:root {color-scheme:dark;--font-monospace:Consolas,monospace;font:14px/1.5 "Microsoft YaHei UI",system-ui,sans-serif;background:#000;color:#e7eaf0}
+* {box-sizing:border-box}
+html,body,#galaxy {width:100%;height:100%;margin:0;overflow:hidden}
+button,input,select {font:inherit;color:inherit}
+button,select {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible {outline:2px solid #96b6ef;outline-offset:2px}
+[hidden] {display:none!important}
+.galaxy-panel-header {justify-content:flex-end}
+.galaxy-panel .galaxy-panel-collapse {width:auto;min-width:38px;padding:0 6px}
+.galaxy-panel:has(.galaxy-panel-body.is-hidden) {width:auto!important}
+.kg-stat-chart {display:block;width:100%;margin:0 0 10px;color:#e3e9f2;font-variant-numeric:tabular-nums}
+.gx-theme-light .kg-stat-chart {color:#283545;background:#f1f0f6;border-radius:5px}
+.host-search,.host-menu,.host-toast {background:#191d28;color:#e7ebf5;border:1px solid #4a5161;border-radius:8px;box-shadow:0 8px 30px #0007}
+.host-search {width:min(480px,92%);padding:12px}
+.host-search::backdrop {background:#0006}
+.host-search input {width:100%;border:1px solid #626b83;background:#11141c;border-radius:5px;padding:8px}
+.host-results {max-height:45vh;overflow:auto;margin-top:6px}
+.host-results button,.host-menu button {display:block;width:100%;text-align:left;border:0;border-radius:3px;background:transparent;padding:6px 9px}
+.host-results .active,.host-menu button:hover {background:#383e51}
+.host-menu {position:fixed;z-index:100;padding:5px;max-height:90vh;overflow:auto}
+.host-menu [aria-pressed=true] {color:#a9c7ff}
+.host-toast {position:absolute;z-index:100;bottom:18px;left:50%;transform:translateX(-50%);padding:7px 14px;pointer-events:none}
+@media(max-width:520px){.galaxy-panel{max-width:calc(100% - 20px)}}

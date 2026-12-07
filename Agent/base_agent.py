@@ -9,6 +9,7 @@ from enum import Enum
 from datetime import datetime
 import json
 import hashlib
+from time import perf_counter
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
@@ -146,11 +147,18 @@ class BaseAgent(ABC):
         Returns:
             模型响应
         """
+        model_start=None
         try:
             from model.local_delivery import is_local_report_model, generate_report
             state = getattr(self, "_current_state", None) or {}
             info = state.get("disaster_info", {})
             guidance=[]
+            from exercises.round_revision import active_revision
+            revision=active_revision.get()
+            if revision and self.agent_name=="supervisor":
+                guidance.append(revision["summary"]+"\n请结合八岗有效意见修订完整预案，逐项说明沿用、暂停和替代安排。")
+                if revision["agents"].get("supervisor",{}).get("output"):
+                    guidance.append("上一版预案（供对照，受影响指令以本轮回执为准）：\n"+revision["agents"]["supervisor"]["output"])
             scope=info.get("search_scope")
             if scope:
                 from incidents.search_scope import scope_instruction
@@ -166,6 +174,7 @@ class BaseAgent(ABC):
             if guidance and isinstance(messages[-1],HumanMessage):
                 messages=[*messages[:-1],HumanMessage(content=messages[-1].content+"\n\n"+"\n".join(guidance))]
             local_report = is_local_report_model(self.model)
+            model_start=perf_counter()
             if self.agent_name == "supervisor" and local_report:
                 content, metadata = generate_report(self.model, messages, supervisor=True)
             else:
@@ -176,12 +185,17 @@ class BaseAgent(ABC):
                     content, metadata = generate_report(self.model, messages)
             if not content:
                 raise ValueError("模型返回空正文")
+            if getattr(self,"_report_run",None) is not None:
+                self._report_run["model_timing"]={k:metadata[k] for k in ("eval_count","prompt_eval_count","eval_duration","prompt_eval_duration","load_duration","total_duration") if isinstance(metadata.get(k),(int,float))}
             if metadata.get("done_reason", metadata.get("finish_reason")) == "length":
                 logger.warning("[%s] 模型生成达到长度上限，报告不完整", self.agent_name)
             return content
         except Exception as e:
             logger.error(f"[{self.agent_name}] 模型调用失败: {str(e)}", exc_info=True)
             raise
+        finally:
+            if model_start is not None and getattr(self,"_report_run",None) is not None:
+                self._report_run.setdefault("model_timing",{})["wall_seconds"]=round(perf_counter()-model_start,3)
     
     def stream_model(self, messages: List[Any]):
         """
@@ -351,6 +365,10 @@ class BaseAgent(ABC):
         if tool_name == "situation_review" or (tool_name == "knowledge_search" and not kwargs.get("policy_scope")):
             use_cache = False
         cached = self._get_cached_result(current_state, tool_name, **kwargs) if use_cache else None
+        from utils.cache import tool_cache_trace
+        cache_trace={}
+        hit_token=tool_cache_trace.set(cache_trace)
+        tool_start=perf_counter()
         try:
             if cached is None:
                 tool = next((t for t in self.tools if t.name == tool_name), None)
@@ -363,10 +381,15 @@ class BaseAgent(ABC):
             observation = normalize(tool_name, kwargs, raw)
         except Exception as exc:
             observation = dict(success=False, data=None, error=str(exc), source="unavailable")
+        finally:
+            backend_hit=cache_trace.get("hit",False)
+            tool_cache_trace.reset(hit_token)
+        observation["seconds"]=round(perf_counter()-tool_start,3)
+        observation["cache_layer"]="round" if cached is not None else "tool" if backend_hit else None
         if observation["success"] and use_cache and current_state and cached is None:
             current_state["tool_results"] = self._save_tool_result_to_state(
                 current_state, tool_name, raw, **kwargs)
-        observation["cached"] = cached is not None
+        observation["cached"] = cached is not None or backend_hit
         if self._report_run is not None:
             self._report_run["calls"].append((tool_name, kwargs, observation))
         if ((current_state.get("disaster_info", {}).get("type") == "地震"

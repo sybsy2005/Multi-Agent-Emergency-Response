@@ -87,7 +87,7 @@ class View:
         return rows[0]["v"]
 
     def document(self,name,raw=False):
-        rows=self.rows("MATCH (d:ERKDocument {space:$s,name:$name}) RETURN d{.name,.version,.active,.sha,.selection,.event,.as_of"+
+        rows=self.rows("MATCH (d:ERKDocument {space:$s,name:$name}) RETURN d{.name,.version,.active,.deleted,.sha,.selection,.event,.as_of"+
                        (",.raw" if raw else "")+"} AS doc",name=name)
         return rows[0]["doc"] if rows else None
 
@@ -146,7 +146,7 @@ class View:
             field=mv.receipt_field(identity))
 
     def overview(self,identity):
-        docs=self.rows("""MATCH (d:ERKDocument {space:$s}) RETURN d.name AS name,d.version AS version,d.active AS active,
+        docs=self.rows("""MATCH (d:ERKDocument {space:$s}) WHERE NOT coalesce(d.deleted,false) RETURN d.name AS name,d.version AS version,d.active AS active,
             d.sha AS sha,d.updated AS updated,d.bytes AS bytes,d.event AS event,d.as_of AS as_of,
             COUNT { (d)-[:ERK_HAS]->() } AS chunks,COUNT { (d)-[:ERK_DEFINES]->() } AS nodes ORDER BY active DESC,name""")
         nodes=self.rows("""MATCH (d:ERKDocument {space:$s})-[:ERK_DEFINES]->(n) WHERE d.active
@@ -216,7 +216,7 @@ def lock(tx):
     return row["rev"]
 
 
-def save(parsed,raw,expected,scope,selection,identity,vs):
+def save(parsed,raw,expected,scope,selection,identity,vs,*,after=None):
     name=parsed["name"]
     def change(tx):
         lock(tx)
@@ -238,16 +238,19 @@ def save(parsed,raw,expected,scope,selection,identity,vs):
                   for i,p in enumerate(parsed["chunks"])]
         install(tx,doc,parsed["nodes"],passages,parsed["edges"],[(identity,pid,v) for pid,v in vs])
         if old:tx.run("MATCH (n:ERKEntity {space:$s}) WHERE NOT EXISTS { ()-[:ERK_DEFINES]->(n) } DELETE n",s=space()).consume()
+        if after:after(View(tx))
     with session() as s:s.execute_write(change)
 
 
-def toggle(name,expected,active):
+def toggle(name,expected,active,*,deleted=False,after=None):
     def change(tx):
         lock(tx)
         row=tx.run("""MATCH (d:ERKDocument {space:$s,name:$name,version:$expected})
-            SET d.active=$active,d.version=d.version+1,d.updated=$updated RETURN d.version""",s=space(),name=name,
-            expected=expected,active=active,updated=datetime.now(timezone.utc).isoformat()).single()
+            WHERE NOT coalesce(d.deleted,false)
+            SET d.active=$active,d.deleted=$deleted,d.version=d.version+1,d.updated=$updated RETURN d.version""",s=space(),name=name,
+            expected=expected,active=active,deleted=deleted,updated=datetime.now(timezone.utc).isoformat()).single()
         if not row:raise ValueError("资料已变化，请刷新")
+        if after:after(View(tx))
     with session() as s:s.execute_write(change)
 
 

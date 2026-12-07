@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>综合态势城市地图</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/city-map.css">
+  <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script defer src="/map-view.js"></script>
+  <script defer src="/city-map.js"></script>
+  <script defer src="/map-tools.js"></script>
+  <script defer src="/site-dialog.js"></script>
+  <script src="/report-text.js" defer></script><script defer src="/map-assessment.js"></script>
+</head>
+<body>
+  <main id="surface" aria-label="城市地图"></main>
+  <header class="cmd-mast"><span class="cmd-mode" id="board-mode">综合态势</span><h1 id="board-title">应急预案指挥台</h1><div class="cmd-meta"><span class="cmd-clock" id="board-clock"></span><button type="button" id="finish-activity" hidden></button></div></header>
+  <div class="cmd-layout" id="board-layout">
+    <button type="button" class="overlay-toggle left-toggle" aria-controls="incident-rail" aria-expanded="true">现场态势<span class="fold-mark" aria-hidden="true"></span></button>
+    <aside id="incident-rail" class="cmd-rail cmd-left" aria-label="现场态势">
+      <section class="lead-panel"><h2 class="lead-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 21H2zM12 9v5m0 3v.2"/></svg>关键变化</h2>
+        <div id="board-changes"><p class="board-empty">等待首报</p></div></section>
+      <section id="walking-panel" hidden><h2 class="lead-heading" id="walking-heading">候选步行路线</h2><div id="walking-options"></div></section>
+      <details class="rail-disclosure"><summary>查看现场、设施与其他路线</summary><div class="secondary-content">
+        <section id="site-resolution" hidden aria-label="事发点与疏散路线"><strong id="site-summary"></strong><button id="change-event-site" type="button">更改事发地点</button><p id="site-route-state"></p></section>
+        <p id="site-empty" class="board-empty">等待事发地点</p><div id="report-place" hidden></div><div id="board-facts"></div>
+        <h3>设施与风险点</h3><div id="board-inventory"></div><h3>其他路线</h3><div id="board-routes"></div>
+      </div></details>
+
+    </aside>
+    <section class="cmd-center" aria-label="辖区地图"><div class="map-meter"><h2>辖区态势</h2><div><span>已接报</span><b id="mapped-reports">—</b></div><div><span>岗位交付</span><b id="mapped-roles">—</b></div><div><span>候选路线</span><b id="mapped-routes">—</b></div></div>
+    <div class="map-well">
+  <div class="location">
+    <button id="city-toggle" aria-controls="picker" aria-expanded="false" title="切换城市">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 11-7.5 11S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span id="city-name">广州</span><span class="chevron" aria-hidden="true"></span>
+    </button>
+    <section id="picker" hidden aria-label="切换城市">
+      <label for="city-search">切换城市</label>
+      <input id="city-search" type="search" placeholder="搜索城市名称或拼音" autocomplete="off">
+      <ul id="matches" aria-label="匹配的城市"></ul>
+      <small>地名来自<a href="https://github.com/qwd/LocationList" target="_blank" rel="noopener noreferrer">和风天气城市列表</a></small>
+    </section>
+  </div>
+  <details id="map-toolbox" hidden><summary>地图工具</summary><div class="tool-body">
+    <p id="basemap-info" hidden></p>
+    <div class="tool-row"><button id="toggle-3d" disabled>3D 楼块</button><button id="toggle-satellite" disabled>卫星</button><button id="toggle-traffic" disabled>路况</button></div>
+    <label>地点名称<input id="poi-query" maxlength="80" placeholder="搜索园区、医院或避难场所"></label>
+    <div class="tool-row"><button id="poi-search">搜索地点</button><button id="point-pick">地图选点</button><button id="area-pick">圈选范围</button><button id="area-done" hidden>查询范围</button></div>
+    <div id="poi-list"></div><p id="picked-label" hidden></p>
+    <div class="tool-row" id="confirm-pick" hidden><button id="use-site">确认为事发点</button><button id="use-pickup">确认为接应点</button><button id="use-assembly">设为救援队集结点</button><input id="exit-label" aria-label="疏散出口名称" maxlength="40" placeholder="出口名称（如东门）"><button id="use-exit">添加疏散出口</button></div>
+    <p id="map-choices"></p>
+    <label>群众疏散方式<select id="evac-mode"><option value="auto">按报文判定</option><option value="walking">步行</option><option value="driving">车辆转移</option></select></label>
+    <details><summary>路线对比与导出</summary><label>从接应点到当前选中地点<select id="compare-mode"><option value="driving">驾车</option><option value="walking">步行</option><option value="bicycling">骑行</option><option value="transit">公交</option></select></label>
+    <div class="tool-row"><button id="compare-route">对比候选路线</button><button id="snapshot-map">导出静态地图</button><button id="ip-city">按网络定位城市</button></div><div id="alt-routes"></div></details>
+    <button id="clear-picks">清除选点与圈选</button><p id="poi-status" role="status"></p>
+  </div></details>
+  <div class="map-actions" aria-label="地图操作">
+    <button id="recenter" aria-label="回到所选城市" title="回到所选城市">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+    </button>
+    <div class="zoom"><button id="zoom-in" aria-label="放大地图" title="放大">+</button><button id="zoom-out" aria-label="缩小地图" title="缩小">−</button></div>
+  </div>
+  <div id="map-status" role="status" hidden><span></span><button id="retry">重试</button></div>
+  <section class="evac-strip" id="evac-strip" hidden aria-label="避险路线">
+    <div><strong id="evac-heading"></strong><p id="evac-info" role="status"></p></div>
+    <div class="evac-buttons"><button type="button" id="evac-again" hidden>重选出发点</button><button type="button" id="evac-close">取消</button></div>
+  </section>
+</div>
+    <details id="map-index"><summary>图层与路线<span class="cmd-legend"><i class="walk-key"></i>疏散<i class="med-key"></i>转运</span></summary><div id="assessment-routes"></div></details></section>
+    <button type="button" class="overlay-toggle right-toggle" aria-controls="plan-rail" aria-expanded="true">指挥决策<span class="fold-mark" aria-hidden="true"></span></button>
+    <aside id="plan-rail" class="cmd-rail cmd-right" aria-label="指挥决策">
+      <section class="lead-panel" id="supervisor-brief"><h2 class="lead-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M9 3h6v3H9zM8 11l1 1 2-2m2 1h3m-8 5h8"/></svg>预案要点</h2>
+        <div id="board-actions"></div>
+        <div class="cmd-read-links"><section id="draft-panel" hidden aria-label="预案草案"><button type="button" id="read-draft" aria-haspopup="dialog" aria-controls="report-reader">查看完整预案</button></section>
+        </div>
+      </section>
+      <section class="lead-panel" id="expert-brief"><h2 class="lead-heading">重点岗位研判</h2>
+        <div id="expert-findings"><p class="board-empty">等待首个岗位回复</p></div></section>
+      <section id="agent-panel" class="report-panel agents" hidden aria-label="岗位研判"><header><h2>岗位回复</h2><span id="agent-count"></span><button type="button" class="fold" aria-controls="agent-body" aria-expanded="false">全部岗位回复</button></header>
+        <div id="agent-body" class="report-body" hidden><div id="agent-replies"></div></div>
+        <button type="button" id="board-versions" hidden>历版预案</button>
+      </section>
+    </aside>
+  </div>
+  <dialog id="report-reader" aria-labelledby="reader-title">
+    <header id="reader-handle" title="拖动标题栏移动弹窗">
+      <h2 id="reader-title">研判详情</h2>
+      <button id="reader-close" type="button" aria-label="关闭研判详情">×</button>
+    </header>
+    <div id="reader-tabs" role="tablist" aria-label="选择预案或岗位"></div>
+    <div id="reader-pages"></div>
+  </dialog>
+  <form id="brief-form" class="brief-composer" hidden>
+    <button type="button" class="overlay-toggle input-toggle" aria-controls="composer-fields" aria-expanded="true">报文输入<span class="fold-mark" aria-hidden="true"></span></button>
+    <div id="composer-fields">
+    <section id="activity-strip" hidden>
+      <details id="case-packet" hidden><summary id="case-clock"></summary><p id="case-facts"></p></details>
+      <button type="button" id="show-comparison" hidden>对照历史决策</button>
+      <button type="button" id="next-stage" hidden>进入下一历史阶段</button></section>
+    <div class="brief-info" hidden><span id="brief-status" role="status"></span><button type="button" id="refresh-brief" hidden>重新连接</button><button type="button" id="retry-supervisor" hidden>仅重试总指挥</button></div>
+    <section id="report-receipt" hidden aria-label="已提交的报文">
+      <div class="receipt-bar"><strong id="receipt-label"></strong><time id="receipt-time"></time>
+        <button type="button" id="history-toggle" aria-controls="board-history" aria-expanded="false" hidden>历史报文</button>
+        <button type="button" id="original-toggle" aria-controls="report-original" aria-expanded="true">收起原文</button>
+      </div>
+      <div id="board-history" hidden></div><p id="report-original" class="cmd-original"></p>
+    </section>
+    <div class="brief-entry" hidden><textarea id="brief-input" rows="1" maxlength="2000" aria-label="险情或预案要求" placeholder="输入现场险情或预案要求…"></textarea>
+    <button type="submit" id="submit-brief" disabled>生成预案</button></div>
+    </div>
+  </form>
+  <dialog id="activity-dialog" aria-labelledby="activity-heading">
+    <h2 id="activity-heading" tabindex="-1">请选择活动类型</h2>
+    <section id="activity-start"><p id="archive-confirmation" role="status" hidden></p>
+      <div class="activity-options">
+        <button type="button" id="start-exercise" aria-labelledby="exercise-label" aria-describedby="exercise-hint">
+          <span class="activity-art" aria-hidden="true"></span>
+          <strong id="exercise-label">新建演练</strong>
+          <span class="activity-caption" id="exercise-hint">设定灾情，编制预案</span>
+        </button>
+        <button type="button" id="start-replay" aria-labelledby="replay-label" aria-describedby="replay-hint">
+          <span class="activity-art" aria-hidden="true"></span>
+          <strong id="replay-label">案例推演</strong>
+          <span class="activity-caption" id="replay-hint">回到现场，对照决策</span>
+        </button>
+      </div>
+    </section>
+    <form id="activity-form" hidden><label id="case-field">历史案例<select id="case-choice"></select></label>
+    <label>活动名称<input id="activity-name" maxlength="80" required></label><p id="activity-help"></p>
+    <div><button type="button" id="cancel-activity">返回</button><button id="confirm-activity">开始</button></div></form></dialog>
+  <dialog id="event-site-dialog" aria-labelledby="event-site-title">
+    <h2 id="event-site-title">确认事发地点</h2>
+    <p id="site-original"></p>
+    <p id="site-explanation"></p>
+    <div class="dialog-search"><input id="dialog-query" aria-label="重新搜索地点" placeholder="搜索园区、道路或门牌" maxlength="80">
+      <button id="dialog-search" type="button">搜索</button><button id="dialog-pick" type="button">地图选点</button></div>
+    <div class="dialog-locations"><div id="dialog-places" aria-label="候选地点"></div><div id="dialog-map" aria-label="候选地点地图"></div></div>
+    <p id="dialog-status" role="status"></p>
+    <div class="dialog-footer"><button type="button" id="dialog-back">返回修改报文</button><button type="button" id="dialog-confirm" disabled>确认地点，继续研判</button></div>
+  </dialog>
+</body>
+</html>

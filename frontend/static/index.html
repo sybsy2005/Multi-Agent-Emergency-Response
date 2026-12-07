@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>应急救援指挥系统</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/kb.css"></head>
+<body><main id="app" aria-live="polite">正在打开指挥台…</main>
+<dialog id="dialog"><div id="dialog-content"></div><button id="close-dialog" class="secondary">关闭</button></dialog>
+<template id="profile-card-template">
+  <section class="profile-card">
+    <header>
+      <span class="profile-initial" aria-hidden="true"></span>
+      <div class="profile-identity"><h2 id="profile-name"></h2><p id="profile-role"></p></div>
+      <button type="button" class="profile-close" aria-label="关闭个人账号弹窗" title="关闭">×</button>
+    </header>
+    <div class="profile-actions">
+      <button type="button" id="passwd">修改密码<span aria-hidden="true">›</span></button>
+      <button type="button" id="exit">退出登录</button>
+    </div>
+    <p class="profile-error" role="status"></p>
+  </section>
+</template>
+<template id="kb-relation-editor">
+  <form class="kb-editor" id="relform" aria-labelledby="kb-editor-title">
+    <header><h2 id="kb-editor-title">新建关系</h2></header>
+    <div class="kb-editor-body">
+      <div class="kb-link-fields">
+        <label>起点实体<input name="src" placeholder="例如：安置组" required maxlength="120"></label>
+        <label class="kb-edge-field">关系类型<input name="rel" placeholder="例如：负责" required maxlength="80"></label>
+        <label>终点实体<input name="dst" placeholder="例如：人员清点" required maxlength="120"></label>
+      </div>
+      <fieldset class="kb-evidence-fields"><legend>来源依据</legend>
+        <label>来源标题<input name="source" placeholder="填写文件或简报标题" required maxlength="180"></label>
+        <label>依据原文<textarea name="quote" placeholder="粘贴能说明这条关系的原文" required rows="4"></textarea></label>
+      </fieldset>
+    </div>
+    <footer><button type="button" data-dismiss>取消</button><button class="kb-submit" type="submit">预览知识记录</button></footer>
+  </form>
+</template>
+<template id="kb-import-editor">
+  <form class="kb-editor" id="kb-form" aria-labelledby="kb-editor-title">
+    <header><h2 id="kb-editor-title">导入知识资料</h2></header>
+    <div class="kb-editor-body">
+      <label class="kb-file-target">
+        <input type="file" accept=".txt,.md,.pdf,.docx,.json,.csv,.xlsx" id="kb-file" aria-label="选择资料文件" aria-describedby="kb-file-info">
+        <span class="kb-upload-mark" aria-hidden="true">↑</span>
+        <span class="kb-upload-copy"><strong id="kb-file-title">将文件拖到这里</strong><small id="kb-file-info">TXT、MD、文本 PDF、DOCX、JSON、CSV、XLSX · 单文件最多 3 MiB</small></span>
+        <span class="kb-browse" id="kb-file-action">选择文件</span>
+      </label>
+      <div class="kb-import-fields">
+        <label>资料名称<input id="kb-name" placeholder="例如：社区避险指引.txt" required></label>
+        <label>资料用途<select id="kb-mode"><option value="general">专业资料（预案、规范、手册）</option><option value="brief">现场简报 · 抽取状态关系</option></select></label>
+      </div>
+      <div class="kb-import-fields" id="kb-scope" hidden>
+        <label>事件编号<input id="kb-event-id" maxlength="200"></label>
+        <label>简报时点（北京时间）<input type="datetime-local" id="kb-asof" step="1"></label>
+      </div>
+      <label>资料正文<textarea id="kb-text" rows="4" placeholder="也可以直接输入或粘贴正文"></textarea></label>
+      <details class="kb-extra" id="kb-profile"><summary>来源与适用范围</summary><div class="kb-import-fields" id="kb-profile-fields"></div></details>
+      <details class="kb-extra"><summary>表格与 JSON 导入格式</summary><p>表格需提供「名称」和「正文」，可选填「关系类型」和「目标实体」。JSON 支持 relationships 数组。</p></details>
+      <div id="kb-check" role="status"></div>
+    </div>
+    <footer><button type="button" data-dismiss>取消</button><button type="submit" class="kb-submit" id="kb-preview">解析预览</button><button type="button" class="kb-submit" id="kb-import-confirm" hidden>确认导入并建立索引</button></footer>
+  </form>
+</template>
+<template id="exercise-book-template">
+<section id="exercise-reader" aria-labelledby="exercise-reader-title">
+  <header class="exercise-reader-head">
+    <div><small id="exercise-reader-version"></small><h1 id="exercise-reader-title"></h1></div>
+    <button class="file-button file-primary" id="exercise-reader-back" type="button">返回档案</button>
+  </header>
+  <div class="exercise-book-body">
+  <nav class="book-directory" aria-label="章节目录">
+    <h2>章节目录</h2><button type="button" class="file-button file-secondary book-toc-toggle" aria-expanded="false" aria-controls="exercise-chapters">展开目录</button>
+    <ol id="exercise-chapters"></ol>
+  </nav>
+  <div class="exercise-paper-scroll" tabindex="0" aria-label="预案正文"><article class="reading-sheet"></article></div>
+  </div>
+</section>
+</template>
+<template id="knowledge-atlas-template">
+  <div class="atlas-workspace">
+    <section class="atlas-map" aria-label="知识图谱画布">
+      <div class="atlas-field">
+        <div class="atlas-right-tools">
+          <div id="kg-spin-controls" role="group" aria-label="图谱自动旋转" hidden>
+            <button type="button" id="kg-spin" aria-pressed="false">自动旋转</button>
+            <input id="kg-spin-speed" type="range" min="0.2" max="3" step="0.1" value="1" aria-label="自动旋转速度">
+            <output for="kg-spin-speed" id="kg-spin-rate">1.0×</output>
+          </div>
+          <div id="kg-admin-actions" role="group" aria-label="资料管理操作" hidden>
+            <button type="button" id="kb-record" class="secondary">新建关系</button>
+            <button type="button" id="kb-add" class="primary">导入资料</button>
+          </div>
+          <div class="atlas-library-row">
+            <details class="atlas-node-tools atlas-library-tool" id="atlas-library" name="knowledge-tools">
+              <summary>资料库 <small id="kb-library-count"></small></summary>
+              <div id="atlas-library-body" class="atlas-card-body"></div>
+            </details>
+            <button type="button" id="kg-all-sources" hidden>返回全部资料</button>
+          </div>
+          <details class="atlas-node-tools atlas-editions-tool" id="atlas-editions" name="knowledge-tools">
+            <summary>资料变更记录 <small id="kb-conflict-count"></small></summary>
+            <div id="atlas-editions-body" class="atlas-card-body"></div>
+          </details>
+        </div>
+        <section class="atlas-query" aria-label="知识查询">
+          <div id="kb-findings" role="region" aria-label="查询结果" hidden><div id="kb-results" aria-live="polite"></div></div>
+          <form id="kb-find">
+            <label for="kb-question">知识查询</label>
+            <button type="button" id="kb-scope-trigger" popovertarget="kb-scope-menu" aria-haspopup="menu" aria-controls="kb-scope-menu" aria-expanded="false" aria-label="检索范围：专业资料知识库"><span>专业资料知识库</span></button>
+            <div id="kb-scope-menu" popover="auto" role="menu" aria-label="检索范围"></div>
+            <select id="kb-rel" aria-label="简报关系" hidden><option value="">全部关系</option><option>在场作业</option><option>已调派</option><option>报告被困</option><option>报告房损</option></select>
+            <label id="kb-cutoff-label" hidden>截至（北京时间） <input type="datetime-local" id="kb-cutoff" step="1"></label>
+            <input class="search" id="kb-question" type="search" required maxlength="1000" placeholder="输入问题或条款关键词">
+            <button class="primary" type="submit">查询</button>
+            <button type="button" id="kb-toggle-results" aria-controls="kb-findings" aria-expanded="false" hidden>展开结果</button>
+          </form>
+        </section>
+        <canvas class="galaxy-sky" id="kg-sky" aria-hidden="true"></canvas>
+        <canvas id="kg-canvas" tabindex="0" aria-label="关系图。方向键平移，加减键缩放，也可用下方列表选择节点。"></canvas>
+        <svg class="kg-stat-chart" viewBox="0 0 240 102" role="img" aria-label="图谱统计" font-size="12" fill="currentColor">
+          <circle cx="5" cy="12" r="4" fill="#82b4ef"/><text x="17" y="16">来源文件</text>
+          <text data-count="files" x="238" y="16" text-anchor="end"></text>
+          <text x="1" y="42" fill="#88d8c9">节点</text><text data-count="nodes" x="238" y="42" text-anchor="end"></text>
+          <rect y="51" width="240" height="5" rx="2.5" fill="#39414b"/><rect data-bar="nodes" y="51" width="0" height="5" rx="2.5" fill="#88d8c9"/>
+          <text x="1" y="78" fill="#bca6e0">关系</text><text data-count="edges" x="238" y="78" text-anchor="end"></text>
+          <rect y="87" width="240" height="5" rx="2.5" fill="#39414b"/><rect data-bar="edges" y="87" width="0" height="5" rx="2.5" fill="#bca6e0"/>
+        </svg>
+        <div class="atlas-message" id="kg-message" role="status"></div>
+        <div class="atlas-navigation" aria-label="画布缩放">
+          <button type="button" id="kg-minus" aria-label="缩小">−</button><output id="kg-zoom">100%</output><button type="button" id="kg-plus" aria-label="放大">+</button>
+          <button type="button" id="kg-fit">适应画布</button>
+        </div>
+      </div>
+    </section>
+    <aside class="atlas-inspector" aria-label="节点原文与来源" hidden><div id="kg-side"></div></aside>
+  </div>
+</template>
+<div id="toast" role="status"></div><script src="/report-text.js" defer></script><script src="/accounts.js" defer></script><script src="/archives.js" defer></script><script src="/settings.js" defer></script><script src="/app.js" defer></script><script src="/kb.js" defer></script><script src="/reviews.js" defer></script><script src="/signoff.js" defer></script></body></html>

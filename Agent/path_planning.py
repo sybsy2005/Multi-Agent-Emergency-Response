@@ -13,6 +13,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 from tools.observations import describe_route
 from tools.assessment_routes import hazard_markers, plan_routes, route_conflicts
+from incidents.response_points import map_priorities
 from Agent.evidence_report import track_evidence
 from Agent.base_agent import BaseAgent, AgentResult, AgentType
 from utils.prompt_loader import load_path_planning_prompts
@@ -86,7 +87,12 @@ class PathPlanningAgent(BaseAgent):
                                      perception_data.get("coordinates"))
             conflicts = route_conflicts(routes,hazards)
             self._report_run["routes"] = routes
-            self._report_run["map_data"] = dict(routes=routes,facilities=facilities,route_conflicts=conflicts)
+            self._report_run["map_data"] = dict(routes=routes,facilities=facilities,route_conflicts=conflicts,
+                                                map_focus=map_priorities(disaster_info))
+            from exercises.round_revision import map_publisher
+            publish_map=map_publisher.get()
+            if publish_map:
+                publish_map(self._report_run["map_data"])
             route_info = "\n".join(describe_route(k, v) for k, v in routes.items())
             route_info += "\n" + "\n".join("、".join(n["routes"])+"："+n["text"] for n in conflicts)
             hospital_info = routes["伤员转运"].get("facility") or "医院位置未知"

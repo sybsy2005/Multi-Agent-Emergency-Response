@@ -9,6 +9,7 @@
 from typing import Any, Dict, List, Optional, TypedDict, Annotated, NotRequired
 from langgraph.graph.message import add_messages
 import operator
+from utils.agent_profiles import round_instructions
 
 
 class DisasterInfo(TypedDict):
@@ -16,6 +17,8 @@ class DisasterInfo(TypedDict):
     search_scope: NotRequired[Dict[str, Any]]
     prior_hospitals: NotRequired[Dict[int, str]]
     team_origin_coordinates: NotRequired[str]
+    team_staging: NotRequired[Dict[str, Any]]
+    pickup_is_map_entrance: NotRequired[bool]
     evacuation_exits: NotRequired[List[Dict[str, Any]]]
     pickup_label: NotRequired[str]
     draft_only: NotRequired[bool]
@@ -126,6 +129,7 @@ class AgentState(TypedDict):
     user_input: Annotated[str, _keep_first]
     disaster_info: Annotated[DisasterInfo, _merge_dict]
     agent_results: Annotated[Dict[str, AgentResult], _merge_dict]
+    agent_instructions: Annotated[Dict[str, Dict[str, str]], _merge_dict]
     # 工具调用结果缓存 - key为 "tool_name:params_hash"
     tool_results: Annotated[Dict[str, ToolCallResult], _merge_tool_results]
     current_agent: Annotated[Optional[str], _keep_latest]
@@ -141,6 +145,7 @@ def create_initial_state(user_input: str, disaster_info: Optional[Dict] = None) 
         user_input=user_input,
         disaster_info=disaster_info or {},
         agent_results={},
+        agent_instructions=round_instructions(),
         tool_results={},  # 初始化工具调用结果缓存
         current_agent=None,
         pending_agents=[],

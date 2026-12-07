@@ -31,15 +31,15 @@ def catalog(db):
     if isinstance(db,View):
         rows=db.rows("""MATCH (d:ERKDocument {space:$s}) WHERE d.event IS NULL
             CALL (d) { MATCH (d)-[:ERK_HAS]->(p) RETURN p.meta AS meta ORDER BY p.seq LIMIT 1 }
-            RETURN d.name AS name,d.active AS active,d.sha AS sha,d.version AS version,meta ORDER BY name""")
+            RETURN d.name AS name,d.active AS active,d.deleted AS deleted,d.sha AS sha,d.version AS version,meta ORDER BY name""")
     else:
-        rows=db.execute("""SELECT d.name,d.active,d.sha,d.version,(SELECT p.meta FROM passage p WHERE p.doc=d.name
+        rows=db.execute("""SELECT d.name,d.active,d.deleted,d.sha,d.version,(SELECT p.meta FROM passage p WHERE p.doc=d.name
             ORDER BY p.rowid LIMIT 1) meta FROM doc d LEFT JOIN brief_source b ON d.name=b.doc
             WHERE b.doc IS NULL ORDER BY d.name""")
     result=[]
     for row in rows:
         profile=json.loads(row["meta"] or "{}").get("source_profile",{})
-        result.append(dict(name=row["name"],active=bool(row["active"]),sha=row["sha"],version=row["version"],
+        result.append(dict(name=row["name"],active=bool(row["active"]),deleted=bool(row["deleted"]),sha=row["sha"],version=row["version"],
                            profile=profile,code=profile.get("document_id") or inferred_id(row["name"])))
     return result
 

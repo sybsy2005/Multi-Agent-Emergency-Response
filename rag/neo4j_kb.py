@@ -26,6 +26,7 @@ def local_data(db,name):
     d=dict(db.execute("""SELECT d.*,b.event,b.as_of,b.selection FROM doc d LEFT JOIN brief_source b ON b.doc=d.name
                          WHERE name=?""",(name,)).fetchone())
     d["active"]=bool(d["active"]);d["bytes"]=len(d["raw"])
+    d["deleted"]=bool(d.get("deleted"))
     if hashlib.sha256(d["raw"]).hexdigest()!=d["sha"]:raise ValueError("本地原件摘要校验失败")
     if d["as_of"]:d["stamp"]=datetime.fromisoformat(d["as_of"]).timestamp()
     ns=[dict(r)|{"aliases":json.loads(r["aliases"])} for r in db.execute("SELECT key,title,kind,aliases FROM node WHERE doc=? ORDER BY key",(name,))]
@@ -41,7 +42,7 @@ def local_data(db,name):
 def verify_doc(view,data):
     d,ns,ps,es,vs=data;name=d["name"]
     remote=view.document(name,raw=True)
-    if not remote or any(remote[k]!=d[k] for k in ("sha","version","active","event","as_of","selection","raw")):
+    if not remote or bool(remote.get("deleted"))!=d["deleted"] or any(remote[k]!=d[k] for k in ("sha","version","active","event","as_of","selection","raw")):
         raise ValueError(f"资料原件、版本或范围不一致：{name}")
     definitions=view.rows("""MATCH (:ERKDocument {space:$s,name:$name})-[d:ERK_DEFINES]->(n)
         RETURN n.key AS key,d.title AS title,d.kind AS kind,d.aliases AS aliases ORDER BY key""",name=name)

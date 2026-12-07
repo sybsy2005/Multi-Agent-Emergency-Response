@@ -72,15 +72,20 @@ def decide(day,key,choice,reason,actor,previous):
         if last and (last["selected"]["choice"],last["reason"],last["actor"])==(choice,reason,actor):
             return last
         if (last["id"] if last else None)!=previous:raise ValueError("其他核定已先提交，请刷新后检查")
-        record=dict(id=uuid4().hex,key=key,day=day,actor=actor,reason=reason,at=stamp(),
-                    previous=previous,selected=side,group={k:v for k,v in g.items() if k!="decision"})
-        body=json.dumps(record,ensure_ascii=False)
-        if isinstance(db,neo.View):
-            db.rows("""MATCH (c:ERKCatalog {space:$s}) SET c.has_decisions=true CREATE (a:ERKClauseDecision {
-                space:$s,id:$id,day:$day,seq:c.revision,body:$body}) RETURN a.id AS id""",id=record["id"],day=day,body=body)
-        else:db.execute("INSERT INTO clause_decision(id,day,body) VALUES(?,?,?)",(record["id"],day,body))
-        return record
+        return save_decision(db,day,g,side,reason,actor,previous)
     return write(work)
+
+
+def save_decision(db,day,g,side,reason,actor,previous=None):
+    from rag import neo4j_store as neo
+    record=dict(id=uuid4().hex,key=g["key"],day=day,actor=actor,reason=reason,at=stamp(),
+                previous=previous,selected=side,group={k:v for k,v in g.items() if k!="decision"})
+    body=json.dumps(record,ensure_ascii=False)
+    if isinstance(db,neo.View):
+        db.rows("""MATCH (c:ERKCatalog {space:$s}) SET c.has_decisions=true CREATE (a:ERKClauseDecision {
+            space:$s,id:$id,day:$day,seq:c.revision,body:$body}) RETURN a.id AS id""",id=record["id"],day=day,body=body)
+    else:db.execute("INSERT INTO clause_decision(id,day,body) VALUES(?,?,?)",(record["id"],day,body))
+    return record
 
 
 def replays(db,ids):
@@ -100,7 +105,7 @@ def replays(db,ids):
 def replay(decision_id,actor):
     from time import perf_counter
     from rag import knowledge_graph as kg,neo4j_store as neo
-    from main import parse_input
+    from incidents.report_input import parse_input
     from Agent.evacuation_guidance import EvacuationGuidanceAgent
     from tools.langchain_tools import KnowledgeSearchTool
     from model.local_delivery import brief_runtime

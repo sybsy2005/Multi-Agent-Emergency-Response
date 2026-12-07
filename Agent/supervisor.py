@@ -92,7 +92,9 @@ class SupervisorAgent(BaseAgent):
         """提取指定Agent的输出结果"""
         result = agent_results.get(agent_name, {})
         if result.get("success") and result.get("output"):
-            return f"【{agent_name}】\n{result.get('output')}"
+            source=result.get("data",{}).get("inherited_from")
+            origin=f"（沿用研判 {source[:8]}）" if source else ""
+            return f"【{agent_name}】{origin}\n{result.get('output')}"
         elif result.get("error"):
             return f"【{agent_name}】\n⚠️ 执行失败: {result.get('error')}"
         return f"【{agent_name}】\n暂无输出"
@@ -148,43 +150,53 @@ class SupervisorAgent(BaseAgent):
 
             all_outputs_text = "\n\n".join(all_outputs)
 
-            # 手动调用工具获取知识
-            knowledge_result = self.call_tool("knowledge_search", query=f"{disaster_info.get('type', '灾害')}应急救援指挥决策", k=3)
-            knowledge_content = knowledge_result.get("data", "") if knowledge_result.get("success") else ""
+            from exercises.round_revision import active_revision
+            revision=active_revision.get()
+            if revision and (revision["road_update"] or revision["roles"]=={"supervisor"}):
+                from datetime import datetime
+                current_time=datetime.now().astimezone().isoformat(timespec="minutes")
+                knowledge_content="沿用各岗意见所附的资料回执。"
+                search_info="本轮依据现场续报及已核对的任务回执修订。"
+                notification_info="草拟阶段已跳过"
+                rumor_info=""
+            else:
+                # 手动调用工具获取知识
+                knowledge_result = self.call_tool("knowledge_search", query=f"{disaster_info.get('type', '灾害')}应急救援指挥决策", k=3)
+                knowledge_content = knowledge_result.get("data", "") if knowledge_result.get("success") else ""
 
-            # 获取当前时间
-            time_result = self.call_tool("time_query", timezone="Asia/Shanghai")
-            current_time = time_result.get("data", "") if time_result.get("success") else ""
+                # 获取当前时间
+                time_result = self.call_tool("time_query", timezone="Asia/Shanghai")
+                current_time = time_result.get("data", "") if time_result.get("success") else ""
 
-            # 搜索相关新闻动态（包含当前日期以提高相关性）
-            current_date_str = current_time.split(" ")[0] if current_time else ""
-            date_suffix = f" {current_date_str}" if current_date_str else ""
-            search_result = self.call_tool("web_search", query=f"{disaster_info.get('location', '')} {disaster_info.get('type', '灾害')} 救援进展{date_suffix}")
-            search_info = search_result.get("data", "") if search_result.get("success") else ""
+                # 搜索相关新闻动态（包含当前日期以提高相关性）
+                current_date_str = current_time.split(" ")[0] if current_time else ""
+                date_suffix = f" {current_date_str}" if current_date_str else ""
+                search_result = self.call_tool("web_search", query=f"{disaster_info.get('location', '')} {disaster_info.get('type', '灾害')} 救援进展{date_suffix}")
+                search_info = search_result.get("data", "") if search_result.get("success") else ""
 
-            # 通知发布（发布综合救援指令）
-            level = self._determine_priority(disaster_info)
-            notice = (f"{disaster_info.get('location','')}地震上报待核，响应级别待主管单位确认。"
-                      if level == "待核" else
-                      f"应急救援指令：{disaster_info.get('location', '')}发生{disaster_info.get('type', '灾害')}，已启动{level}，请各单位按指令执行救援任务")
-            notification_result = self.call_tool(
-                "notification_publish", 
-                content=notice,
-                target_area=disaster_info.get('location', ''),
-                notification_type="emergency",
-                channels="sms,broadcast,app"
-            )
-            notification_info = notification_result.get("data") or notification_result.get("error") or ""
-
-            # 辟谣工具（如有谣言风险）
-            rumor_info = ""
-            if "谣言" in user_input or "辟谣" in user_input:
-                rumor_result = self.call_tool(
-                    "rumor_refutation", 
-                    rumor_content=f"关于{disaster_info.get('location', '')}{disaster_info.get('type', '灾害')}的不实信息",
-                    evidence="请以官方发布的信息为准"
+                # 通知发布（发布综合救援指令）
+                level = self._determine_priority(disaster_info)
+                notice = (f"{disaster_info.get('location','')}地震上报待核，响应级别待主管单位确认。"
+                          if level == "待核" else
+                          f"应急救援指令：{disaster_info.get('location', '')}发生{disaster_info.get('type', '灾害')}，已启动{level}，请各单位按指令执行救援任务")
+                notification_result = self.call_tool(
+                    "notification_publish",
+                    content=notice,
+                    target_area=disaster_info.get('location', ''),
+                    notification_type="emergency",
+                    channels="sms,broadcast,app"
                 )
-                rumor_info = rumor_result.get("data", "") if rumor_result.get("success") else ""
+                notification_info = notification_result.get("data") or notification_result.get("error") or ""
+
+                # 辟谣工具（如有谣言风险）
+                rumor_info = ""
+                if "谣言" in user_input or "辟谣" in user_input:
+                    rumor_result = self.call_tool(
+                        "rumor_refutation",
+                        rumor_content=f"关于{disaster_info.get('location', '')}{disaster_info.get('type', '灾害')}的不实信息",
+                        evidence="请以官方发布的信息为准"
+                    )
+                    rumor_info = rumor_result.get("data", "") if rumor_result.get("success") else ""
 
             # 构建总指挥决策Prompt - 三大任务
             task = f"""
@@ -200,7 +212,7 @@ class SupervisorAgent(BaseAgent):
 当前时间：{current_time}
 用户描述：{user_input}
 
-{'⚠️ 以下Agent执行失败：' + '、'.join(failed_agents) if failed_agents else '✅ 所有Agent均已成功执行'}
+{'⚠️ 以下Agent执行失败：' + '、'.join(failed_agents) if failed_agents else '八岗有效意见已收齐'}
 
 【各专业Agent方案汇总】
 {all_outputs_text}

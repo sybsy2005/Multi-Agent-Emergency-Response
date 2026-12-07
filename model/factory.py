@@ -71,9 +71,12 @@ def refresh_models():
     cfg=load_rag_config()
     if cfg==rag_conf:
         return
+    tuning={"knowledge","agent_instructions"}
+    model_changed=any(rag_conf.get(k)!=cfg.get(k) for k in (cfg.keys()|rag_conf.keys())-tuning)
     obsolete=set(rag_conf)-set(cfg)
     rag_conf.update(cfg)
     for key in obsolete:rag_conf.pop(key,None)
+    if not model_changed:return
     CHAT_PROVIDER=cfg.get("chat_provider","dashscope")
     DEFAULT_CHAT_MODEL=cfg["ollama"]["model"] if CHAT_PROVIDER=="ollama" else cfg["chat_model_name"]
     DEFAULT_EMBEDDING_MODEL=cfg["embedding_model_name"]

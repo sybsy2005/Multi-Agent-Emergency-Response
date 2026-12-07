@@ -20,6 +20,7 @@ from rag import adjudication
 from rag import neo4j_store as neo
 from rag import milvus_store as mv
 from utils.config_handler import rag_conf
+from utils.knowledge_options import DEFAULTS,options as knowledge_options
 from utils.model_profiles import home,encoder
 
 DDL="""
@@ -27,8 +28,9 @@ CREATE TABLE IF NOT EXISTS state(id INTEGER PRIMARY KEY,revision INTEGER NOT NUL
 CREATE TABLE IF NOT EXISTS clause_decision(seq INTEGER PRIMARY KEY AUTOINCREMENT,id TEXT UNIQUE NOT NULL,
  day TEXT NOT NULL,body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS clause_replay(id TEXT PRIMARY KEY,decision TEXT NOT NULL,body TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS source_change(seq INTEGER PRIMARY KEY AUTOINCREMENT,body TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS doc(name TEXT PRIMARY KEY,sha TEXT NOT NULL,version INTEGER NOT NULL,
- active INTEGER NOT NULL,raw BLOB NOT NULL,updated TEXT NOT NULL);
+ active INTEGER NOT NULL,raw BLOB NOT NULL,updated TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS node(doc TEXT REFERENCES doc(name) ON DELETE CASCADE,key TEXT,title TEXT,kind TEXT,aliases TEXT,
  PRIMARY KEY(doc,key));
 CREATE INDEX IF NOT EXISTS node_key ON node(key);
@@ -52,7 +54,7 @@ _ready=set()
 def _install(db,parsed,raw,version):
     name=parsed["name"]
     db.execute("DELETE FROM doc WHERE name=?",(name,))
-    db.execute("INSERT INTO doc VALUES(?,?,?,1,?,?)",(name,parsed["sha"],version,raw,datetime.now(timezone.utc).isoformat()))
+    db.execute("INSERT INTO doc(name,sha,version,active,raw,updated) VALUES(?,?,?,1,?,?)",(name,parsed["sha"],version,raw,datetime.now(timezone.utc).isoformat()))
     db.executemany("INSERT INTO node VALUES(?,?,?,?,?)",[(name,n["key"],n["title"],n["kind"],json.dumps(n["aliases"],ensure_ascii=False)) for n in parsed["nodes"]])
     db.executemany("INSERT INTO passage VALUES(?,?,?,?,?,?)",[(p["id"],name,p["owner"],p["locator"],p["text"],json.dumps(p["meta"],ensure_ascii=False)) for p in parsed["chunks"]])
     db.executemany("INSERT OR IGNORE INTO edge VALUES(?,?,?,?)",[(e["src"],e["rel"],e["dst"],e["proof"]) for e in parsed["edges"]])
@@ -67,6 +69,8 @@ def database():
         with _init_lock:
             if path not in _ready or not db.execute("SELECT 1 FROM sqlite_master WHERE name='state'").fetchone():
                 db.execute("PRAGMA journal_mode=WAL");db.executescript(DDL);db.execute("BEGIN IMMEDIATE")
+                if "deleted" not in {row["name"] for row in db.execute("PRAGMA table_info(doc)")}:
+                    db.execute("ALTER TABLE doc ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0")
                 db.execute("INSERT OR IGNORE INTO state(id,revision) VALUES(1,1)")
                 db.commit();_ready.add(path)
         with db:yield db
@@ -82,7 +86,7 @@ def document(name, *, raw=False):
     if neo.enabled():
         with neo.read() as view:return view.document(name,raw)
     with database() as db:
-        return db.execute("SELECT d.name,d.version,d.active,d.sha,b.event,b.as_of,b.selection"+
+        return db.execute("SELECT d.name,d.version,d.active,d.deleted,d.sha,b.event,b.as_of,b.selection"+
             (",d.raw" if raw else "")+" FROM doc d LEFT JOIN brief_source b ON b.doc=d.name WHERE d.name=?",(name,)).fetchone()
 
 
@@ -106,8 +110,9 @@ def _model():
 
 def _vectors(model,chunks):
     rows=[];dimension=None
-    for i in range(0,len(chunks),10):
-        part=chunks[i:i+10]
+    batch=knowledge_options(rag_conf)["embedding_batch"]
+    for i in range(0,len(chunks),batch):
+        part=chunks[i:i+batch]
         texts=[]
         for c in part:
             meta=c["meta"] if "meta" in c.keys() else {}
@@ -147,7 +152,7 @@ def overview():
         docs=[dict(r) for r in db.execute("""SELECT name,version,active,sha,updated,length(raw) bytes,
            (SELECT count(*) FROM passage WHERE doc=d.name) chunks,
             (SELECT count(*) FROM node WHERE doc=d.name) nodes,b.event,b.as_of
-            FROM doc d LEFT JOIN brief_source b ON b.doc=d.name ORDER BY active DESC,name""")]
+            FROM doc d LEFT JOIN brief_source b ON b.doc=d.name WHERE NOT d.deleted ORDER BY active DESC,name""")]
         def count(q,args=()):return db.execute(q,args).fetchone()[0]
         return dict(backend="sqlite",documents=docs,revision=count("SELECT revision FROM state"),
             nodes=count("SELECT count(DISTINCT key) FROM node JOIN doc ON name=node.doc WHERE active"),
@@ -181,12 +186,24 @@ def _parse_upload(name,raw,event,profile):
         docs=editions.catalog(db)
     from hashlib import sha256
     target=editions.resolve_upload(name,profile,docs,sha256(raw).hexdigest())
-    parsed=parse(target,raw,profile=profile)
+    opts=knowledge_options(rag_conf)
+    parsed=parse(target,raw,profile=profile,chunk_chars=opts["chunk_chars"],chunk_mode=opts["chunk_mode"])
     editions.validate(target,parsed["sha"],profile,docs)
     return parsed
 
 
-def preview(name,raw,*,event=None,as_of=None,profile=None):
+def same_document(parsed,old,scope=None,selection=None):
+    if not old or not old["active"] or old["sha"]!=parsed["sha"] or old["selection"]!=selection:
+        return False
+    if old["as_of"]!=(scope["as_of"] if scope else None):return False
+    prior=source_meta(parsed["name"]) if not scope else {}
+    meta=parsed["chunks"][0]["meta"]
+    default_policy=[DEFAULTS["chunk_mode"],DEFAULTS["chunk_chars"]]
+    return (all(meta.get(k)==prior.get(k) for k in ("professional_schema","source_profile"))
+            and meta.get("chunk_policy",default_policy)==prior.get("chunk_policy",default_policy))
+
+
+def preview(name,raw,*,event=None,as_of=None,profile=None,review=False):
     p=_parse_upload(name,raw,event,profile)
     old=document(p["name"])
     expected=old["version"] if old else 0
@@ -210,13 +227,21 @@ def preview(name,raw,*,event=None,as_of=None,profile=None):
         registered=p["chunks"][0]["meta"].get("source_profile",{})
         extra.update(code=registered.get("document_id") or editions.inferred_id(p["name"]),edition=registered.get("edition",""),
                      supersedes=registered.get("supersedes",""))
+        if review:
+            day=editions.today()
+            staged=None if same_document(p,old) else (p,expected+1)
+            with _reader() as db:
+                extra.update(review_day=day,conflicts=import_conflicts(db,day,p["name"],staged))
     return dict(name=p["name"],sha=p["sha"],expected=expected,nodes=len(p["nodes"]),
                 edges=len(p["edges"]),chunks=len(p["chunks"]),examples=p["nodes"][:6],
-                sample=p["chunks"][0]["text"][:200],**extra)
+                sample=p["chunks"][0]["text"][:200],chunk_policy=p["chunks"][0]["meta"].get("chunk_policy"),**extra)
 
-def commit(name,raw,expected,sha,*,token=None,selected=None,event=None,as_of=None,profile=None):
+def commit(name,raw,expected,sha,*,token=None,selected=None,event=None,as_of=None,profile=None,
+           actor=None,resolutions=None,review_day=None,chunk_policy=None):
     p=_parse_upload(name,raw,event,profile);name=p["name"]
     if p["sha"]!=sha:raise ValueError("待提交文件与预览不一致")
+    if chunk_policy is not None and chunk_policy!=p["chunks"][0]["meta"].get("chunk_policy"):
+        raise ValueError("文档分块设置已改变，请重新解析预览")
     scope=None;selection=None
     if event is not None or token is not None:
         from rag import brief_graph
@@ -236,14 +261,46 @@ def commit(name,raw,expected,sha,*,token=None,selected=None,event=None,as_of=Non
         if old and old["event"]!=(scope["event"] if scope else None):raise ValueError("同名资料属于其他范围")
     old=document(name)
     check(old)
-    if old and old["active"] and old["sha"]==sha and old["selection"]==selection and old["as_of"]==(scope["as_of"] if scope else None):
-        meta=p["chunks"][0]["meta"]
-        prior=source_meta(name) if not scope else {}
-        if all(meta.get(k)==prior.get(k) for k in ("professional_schema","source_profile")):
-            return {"message":"相同内容已存在，未重复导入"}
+    def finish(db,action):
+        decisions=[]
+        if actor is not None and not scope:
+            day=editions.today()
+            if review_day and review_day!=day:raise ValueError("核查日期已变化，请重新解析预览")
+            groups=import_conflicts(db,day,name)
+            choices=resolutions if resolutions is not None else []
+            if not isinstance(choices,list) or not all(isinstance(c,dict) for c in choices):
+                raise ValueError("请重新核对冲突条款")
+            if (any(not isinstance(c.get("key"),str) for c in choices) or len(choices)!=len(groups)
+                    or {c["key"] for c in choices}!={g["key"] for g in groups}):
+                raise ValueError("资料或冲突已变化，请重新解析预览并确认")
+            for g in groups:
+                c=next(c for c in choices if c["key"]==g["key"])
+                side=next((s for s in g["sources"] if s["choice"]==c.get("choice")),None)
+                reason=c.get("reason")
+                if not side or not isinstance(reason,str) or not 1<=len(reason.strip())<=1000:
+                    raise ValueError("请选择具体原文并填写采用理由")
+                decisions.append(adjudication.save_decision(db,day,g,side,reason.strip(),actor))
+        if action or decisions:
+            log_change(db,name,action or "核定冲突",actor,decisions)
+    if same_document(p,old,scope,selection):
+        if actor is not None and not scope:
+            def confirm_existing(db):
+                row=db.document(name) if isinstance(db,neo.View) else db.execute(
+                    "SELECT d.version,b.event FROM doc d LEFT JOIN brief_source b ON b.doc=d.name WHERE name=?",(name,)).fetchone()
+                check(row)
+                finish(db,None)
+            if resolutions:adjudication.write(confirm_existing)
+            else:
+                with _reader() as db:confirm_existing(db)
+        return {"message":"已保存冲突确认" if resolutions else "相同内容已存在，未重复导入"}
     identity=encoder(rag_conf);vs=_vectors(_model(),p["chunks"])
+    if not old or old["deleted"]:action="导入"
+    elif old["sha"]!=sha:action="更新正文"
+    elif not old["active"]:action="重新导入并启用"
+    elif scope:action="更新简报关系"
+    else:action="更新资料信息"
     if neo.enabled():
-        neo.save(p,raw,expected,scope,selection,identity,vs)
+        neo.save(p,raw,expected,scope,selection,identity,vs,after=lambda db:finish(db,action))
     else:
         with database() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -253,19 +310,22 @@ def commit(name,raw,expected,sha,*,token=None,selected=None,event=None,as_of=Non
             if scope:db.execute("INSERT INTO brief_source VALUES(?,?,?,?)",(name,scope["event"],scope["as_of"],selection))
             db.executemany("INSERT INTO vector VALUES(?,?,?)",[(identity,c,v) for c,v in vs])
             db.execute("UPDATE state SET revision=revision+1")
+            finish(db,action)
     return {"message":f"已导入 {len(p['chunks'])} 个证据片段，图谱和索引已更新"}
 
-def toggle(name,expected,active):
-    if type(active) is not bool:raise ValueError("无效状态")
-    if neo.enabled():neo.toggle(name,expected,active)
+def toggle(name,expected,active,*,deleted=False,actor=None):
+    if type(active) is not bool or (deleted and active):raise ValueError("无效状态")
+    action="删除" if deleted else "启用" if active else "停用"
+    if neo.enabled():neo.toggle(name,expected,active,deleted=deleted,after=lambda db:log_change(db,name,action,actor))
     else:
         with database() as db:
             db.execute("BEGIN IMMEDIATE")
-            r=db.execute("UPDATE doc SET active=?,version=version+1,updated=? WHERE name=? AND version=?",
-                         (active,datetime.now(timezone.utc).isoformat(),name,expected))
+            r=db.execute("UPDATE doc SET active=?,deleted=?,version=version+1,updated=? WHERE name=? AND version=? AND NOT deleted",
+                         (active,deleted,datetime.now(timezone.utc).isoformat(),name,expected))
             if not r.rowcount:raise ValueError("资料已变化，请刷新")
             db.execute("UPDATE state SET revision=revision+1")
-    return {"message":"资料已恢复" if active else "资料已归档并移出检索和图谱"}
+            log_change(db,name,action,actor)
+    return {"message":"资料已删除" if deleted else "资料已启用" if active else "资料已停用"}
 
 def proof(pid):
     if neo.enabled():
@@ -338,6 +398,35 @@ def _reader():
             yield db
 
 
+def galaxy():
+    """Lightweight topology with source ownership; evidence is fetched on selection."""
+    with _reader() as db:
+        if isinstance(db,neo.View):
+            definitions=db.rows("""MATCH (d:ERKDocument {space:$s})-[v:ERK_DEFINES]->(n:ERKEntity)
+                WHERE d.active RETURN n.key AS id,v.title AS title,v.kind AS kind,v.aliases AS aliases,d.name AS doc
+                ORDER BY kind='待补实体',doc,id""")
+            links=db.rows("""MATCH (d:ERKDocument {space:$s})-[:ERK_DEFINES]->(a)-[e:ERK_REL]->(b:ERKEntity)
+                WHERE d.active AND e.doc=d.name RETURN a.key AS src,e.kind AS rel,b.key AS dst,
+                collect(DISTINCT d.name) AS docs ORDER BY src,rel,dst""")
+        else:
+            definitions=[dict(row) for row in db.execute("""SELECT key AS id,title,kind,aliases,node.doc FROM node
+                JOIN doc ON doc.name=node.doc WHERE active ORDER BY kind='待补实体',node.doc,key""")]
+            for row in definitions:row["aliases"]=json.loads(row["aliases"])
+            links_by_key={}
+            for row in db.execute("""SELECT DISTINCT e.src,e.rel,e.dst,p.doc FROM edge e JOIN passage p ON e.proof=p.id
+                JOIN doc d ON d.name=p.doc WHERE d.active ORDER BY e.src,e.rel,e.dst,p.doc"""):
+                key=(row["src"],row["rel"],row["dst"])
+                links_by_key.setdefault(key,dict(src=key[0],rel=key[1],dst=key[2],docs=[]))["docs"].append(row["doc"])
+            links=list(links_by_key.values())
+        nodes={}
+        for row in definitions:
+            n=nodes.setdefault(row["id"],dict(id=row["id"],title=row["title"],kind=row["kind"],aliases=set(),docs=[]))
+            n["docs"].append(row["doc"])
+            n["aliases"].update(row["aliases"] or ())
+        for n in nodes.values():n["aliases"]=sorted(n["aliases"])
+        return dict(nodes=list(nodes.values()),edges=links)
+
+
 def graph(doc="",q="",focus="",limit=48,*,professional_only=False):
     with _reader() as db:
         remote=isinstance(db,neo.View)
@@ -348,8 +437,8 @@ def graph(doc="",q="",focus="",limit=48,*,professional_only=False):
         ordered=sorted(ns,key=lambda k:(-degrees[k],k))
         if focus:
             if focus not in ns:raise ValueError("节点不在当前范围")
-            roots=[focus];ordered=[focus]+[k for k in ordered if any(
-                {k,focus}=={e["src"],e["dst"]} for e in es)]
+            near={key for e in es if focus in (e["src"],e["dst"]) for key in (e["src"],e["dst"])}
+            roots=[focus];ordered=[focus]+[k for k in ordered if k!=focus and k in near]
         elif q.strip():
             q=q.strip().casefold()
             roots=[k for k in ordered if any(q in v.casefold() for v in [ns[k]["title"],*ns[k]["aliases"]])]
@@ -386,11 +475,50 @@ def _profession_rows(db):
         WHERE d.active AND NOT EXISTS(SELECT 1 FROM brief_source b WHERE b.doc=d.name) ORDER BY p.doc,p.rowid""")
 
 
-def review_groups(db,day):
-    docs=editions.catalog(db);states=editions.statuses(docs,day)
-    rows=[r for r in _profession_rows(db) if states[r["doc"]]["state"]=="可检索"]
+def review_groups(db,day,staged=None):
+    docs=editions.catalog(db);rows=list(_profession_rows(db))
+    if staged:
+        parsed,version=staged
+        name=parsed["name"];profile=parsed["chunks"][0]["meta"].get("source_profile",{})
+        docs=[d for d in docs if d["name"]!=name]
+        docs.append(dict(name=name,sha=parsed["sha"],active=True,version=version,profile=profile,
+                         code=profile.get("document_id") or editions.inferred_id(name)))
+        rows=[r for r in rows if r["doc"]!=name]
+        rows.extend(dict(id=c["id"],doc=name,locator=c["locator"],meta=json.dumps(c["meta"],ensure_ascii=False))
+                    for c in parsed["chunks"])
+    states=editions.statuses(docs,day)
+    rows=[r for r in rows if states[r["doc"]]["state"]=="可检索"]
     groups=editions.conflicts(rows,{d["name"]:d for d in docs})
     return docs,states,adjudication.annotate(db,groups,day)
+
+
+def import_conflicts(db,day,name,staged=None):
+    groups=review_groups(db,day,staged)[2]
+    return [g for g in groups if not g["decision"] and any(s["name"]==name for s in g["sources"])
+            and any(s["name"]!=name for s in g["sources"])]
+
+
+def log_change(db,name,action,actor,decisions=()):
+    record=dict(name=name,action=action,actor=actor or "本地程序",at=adjudication.stamp(),
+                decisions=[d["id"] for d in decisions])
+    body=json.dumps(record,ensure_ascii=False)
+    if isinstance(db,neo.View):
+        db.rows("CREATE (a:ERKSourceChange {space:$s,body:$body}) RETURN a.body AS body",body=body)
+    else:db.execute("INSERT INTO source_change(body) VALUES(?)",(body,))
+
+
+def change_history():
+    with _reader() as db:
+        rows=(db.rows("MATCH (a:ERKSourceChange {space:$s}) RETURN a.body AS body") if isinstance(db,neo.View)
+              else db.execute("SELECT body FROM source_change"))
+        changes=[json.loads(r["body"]) for r in rows]
+        decisions={r["id"]:r for r in adjudication.records(db)}
+        linked={uid for c in changes for uid in c["decisions"]}
+        for c in changes:c["decisions"]=[decisions[uid] for uid in c["decisions"]]
+        for uid,r in decisions.items():
+            if uid not in linked:
+                changes.append(dict(name=r["selected"]["name"],action="核定冲突",actor=r["actor"],at=r["at"],decisions=[r]))
+    return sorted(changes,key=lambda c:c["at"],reverse=True)
 
 
 def edition_review(day=None,code=""):
@@ -400,7 +528,7 @@ def edition_review(day=None,code=""):
         docs,states,conflicts=review_groups(db,day)
         history=adjudication.records(db)
         history=[r for r in history if not code or any(s["document_id"]==code for s in r["group"]["sources"])]
-        return dict(day=day,documents=[d|states[d["name"]] for d in docs if not code or d["code"]==code],
+        return dict(day=day,documents=[d|states[d["name"]] for d in docs if not d["deleted"] and (not code or d["code"]==code)],
             conflicts=[g for g in conflicts if not code or any(s["document_id"]==code for s in g["sources"])],
             decisions=history,replays=adjudication.replays(db,[r["id"] for r in history]))
 
@@ -416,8 +544,9 @@ def edition_states(day):
 
 def search(question,k=None,*,cfg=None,model=None,event="",relation="",cutoff="",policy_on=None):
     cfg=rag_conf if cfg is None else cfg
+    options=knowledge_options(cfg)
     if k is None:
-        k=cfg.get("knowledge", rag_conf["knowledge"])["top_k"]
+        k=options["top_k"]
     question=question.strip()
     if not question or len(question)>1000 or not 1<=k<=20:raise ValueError("问题需为 1–1000 字，结果数为 1–20")
     from rag.brief_graph import RELATIONS,requested_relation,counts,context
@@ -503,7 +632,7 @@ def search(question,k=None,*,cfg=None,model=None,event="",relation="",cutoff="",
                 if v.shape==qvec.shape:sim=float(v@qvec)
             exact_hit=r["owner"] in exact
             direct=any(e["src"] in exact or e["dst"] in exact for e in by_proof[cid])
-            if not (relation or direct or (overlap and lex>=0.12) or exact_hit or sim>=0.69):
+            if not (relation or direct or (overlap and lex>=0.12) or exact_hit or sim>=options["vector_min_score"]):
                 continue
             if lex:lexical.append((cid,matched,len(tokens),question in text))
             if sim:ranks[1].append((sim,cid))
@@ -530,7 +659,7 @@ def search(question,k=None,*,cfg=None,model=None,event="",relation="",cutoff="",
                                        e["src"] not in exact and e["dst"] not in exact))
             result.append(dict(id=cid,source=r["doc"],locator=r["locator"],entity=ns[r["owner"]]["title"],
                 node=r["owner"],content=r["text"],metadata=json.loads(r["meta"]),score=round(scores[cid],5),
-                paths=[dict(source=ns[e["src"]]["title"],relation=e["rel"],target=ns[e["dst"]]["title"],proof=e["proof"]) for e in related[:3]]))
+                paths=[dict(source=ns[e["src"]]["title"],relation=e["rel"],target=ns[e["dst"]]["title"],proof=e["proof"]) for e in related[:options["max_paths"]]]))
             if not event and result[-1]["metadata"].get("instructions"):
                 neighbors=db.neighbors(r) if remote else _neighbors(db,r)
                 result[-1]["context"]=[p for p in neighbors if not audit or not audit.get("professional_scope")

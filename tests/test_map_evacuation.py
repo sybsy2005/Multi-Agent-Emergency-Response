@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from shapely.geometry import LineString
 
-from webconsole.evacuation import _candidate, _detour, _parameter
+from webconsole.maps.evacuation import _candidate, _detour, _parameter
 
 
 class WalkingGeometryTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class WalkingGeometryTests(unittest.TestCase):
     def test_replan_uses_two_connected_walking_legs(self):
         def walking(tool,start,end):
             return [self.path(start,end)]
-        with patch("webconsole.evacuation._walk",side_effect=walking):
+        with patch("webconsole.maps.evacuation._walk",side_effect=walking):
             route=_detour(None,self.start,[(200,self.site)],self.blocked,self.project,self.unproject,["积水路"])
         self.assertEqual(route["distance"],360)
         self.assertEqual(route["shelter"],self.site["name"])
@@ -48,6 +48,6 @@ class WalkingGeometryTests(unittest.TestCase):
     def test_named_road_rejected_even_when_geometry_is_offset(self):
         def walking(tool,start,end):
             return [self.path(start,end,"积水路")]
-        with patch("webconsole.evacuation._walk",side_effect=walking):
+        with patch("webconsole.maps.evacuation._walk",side_effect=walking):
             self.assertIsNone(_detour(None,self.start,[(200,self.site)],self.blocked,
                                       self.project,self.unproject,["积水路"]))

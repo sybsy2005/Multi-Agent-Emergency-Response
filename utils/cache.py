@@ -6,10 +6,13 @@ import os
 import json
 import hashlib
 import time
+from contextvars import ContextVar
 from typing import Any, Dict, Optional
 from functools import wraps
 
 from utils.logger_handler import logger
+
+tool_cache_trace=ContextVar("tool_cache_trace",default=None)
 
 
 class CacheBackend:
@@ -186,6 +189,8 @@ class UnifiedCache:
         """获取缓存"""
         result = self._primary_backend.get(key)
         if result is not None:
+            trace=tool_cache_trace.get()
+            if trace is not None:trace["hit"]=True
             logger.debug(f"[UnifiedCache] 缓存命中: {key[:50]}...")
         return result
     

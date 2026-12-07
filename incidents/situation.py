@@ -39,8 +39,9 @@ for percent_metric in ("attendance_pct","shift_supply_pct","area_supply_pct"):
         r"(?P<low>\d{1,3})(?:\s*[%％]?\s*(?:至|到|[-~～—])\s*(?P<high>\d{1,3}))?\s*[%％]")
 SITE = re.compile(r"((?:安置点|避难点|接收点)[A-Z甲乙丙一二三]|[A-Z甲乙丙]点|[\w·-]{1,18}?(?:安置点|避难点|接收点))")
 COHORT = re.compile(r"(?:全园区?|全厂|全楼|(?:[东西南北中甲乙丙A-Z一二三四五六七八九\d]+(?:侧|区|号)?)?(?:车间|生产楼|办公楼|厂房)|[A-Z甲乙丙一二三四\d]+班组)")
-GATE = re.compile(r"(?P<subject>(?:原|当前|本轮|原定)?(?:接应入口|接应点)|[东西南北]门|[\w·-]{2,12}(?:大桥|公路|大道|路段))"
-                  r"(?:入口|路段)?(?:目前|现已|已|仍|临时|现|恢复|重新|确认|实施|解除|\s){0,6}(?P<status>封闭|封锁|封路|通行|开放)")
+GATE = re.compile(r"(?P<subject>(?:原|当前|本轮|原定)?(?:接应入口|接应点)|[东西南北]门|[\w·-]{1,24}?(?:辅路|隧道|大桥|公路|大道|路段|路|街|桥))"
+                  r"(?:入口|路段|路面)?(?:目前|现已|已经|已|仍|临时|暂时|暂|双向|现|重新|确认|实施|出现|发生|\s){0,6}"
+                  r"(?P<status>解除封闭|解除限行|恢复通行|恢复开放|禁止通行|无法通行|不可通行|不能通行|通行受限|限制通行|封闭|封锁|封路|限行|受限|损坏|受损|开裂|裂缝|塌陷|中断|可通行|通行(?!情况|能力|条件|状态)|开放)")
 HYPOTHETICAL = re.compile(r"如果|假如|假设|若|是否|可能|尚待|拟接收|能否|待确认|未核实|过去曾|昨日曾|曾经|补传旧|已过期")
 NEGATED = re.compile(r"未(?:曾|能)?|没有|并非|不再|并未")
 
@@ -78,7 +79,7 @@ def subject_for(text, metric):
     return "本事件"
 
 
-def derive(reports, origins=None):
+def derive(reports, origins=None, road_names=()):
     facts={}; statements=[]; changes=[]; cautions=[]
     for version,report in enumerate(reports,1):
         changes=[]
@@ -156,8 +157,11 @@ def derive(reports, origins=None):
                            approximate=lo!=hi or "约" in sentence[:reverse.start()][-3:])
             for match in GATE.finditer(sentence):
                 if NEGATED.search(sentence[max(0,match.start()-3):match.end()]):continue
-                status="封闭" if match["status"] in ("封闭","封路","封锁") and "解除" not in match[0] else "可通行"
-                subject=match["subject"]
+                status=("可通行" if match["status"] in ("通行","开放","可通行","恢复通行","恢复开放","解除封闭","解除限行")
+                        else "封闭" if match["status"] in ("封闭","封路","封锁","禁止通行","无法通行","不可通行","不能通行","中断")
+                        else "限制通行" if match["status"] in ("限行","受限","限制通行","通行受限") else "受损待核")
+                subject=re.split(r"回报|报告|上报|反馈|确认|发现|续报",match["subject"])[-1]
+                subject=max((road for road in road_names if road and subject.endswith(road)),key=len,default=subject)
                 origin=(origins[version-1] if origins else "") or ""
                 if "接应" in subject:subject="接应入口"
                 record("access",subject,sentence,status=status,origin=origin)
@@ -274,22 +278,24 @@ def affected_routes(routes, situation, origin_label):
     for purpose,record in routes.items():
         r=dict(record)
         reasons=[]
-        roads={s.get("road","") for s in r.get("steps",[])}
+        def matches_step(place,step):
+            road=step.get("road") or ""
+            return place==road if road else place in (step.get("instruction") or "")
         for fact in situation.get("facts",{}).values():
-            if fact["kind"]!="access" or fact["status"]!="封闭":continue
+            if fact["kind"]!="access" or fact["status"]=="可通行":continue
             place=fact["subject"]
             endpoint=r.get("destination") if purpose=="救援进场" else r.get("origin")
             linked_pickup="接应" in place and (fact.get("origin")==endpoint if fact.get("origin")
                                              else r.get("pickup_related",True))
             endpoint_label=r.get("facility","") if purpose=="救援进场" else r.get("origin_label",origin_label)
-            if linked_pickup or ("接应" not in place and place in endpoint_label) or any(place in road for road in roads):
-                reasons.append(f"第{fact['version']}报：{fact['quote']}")
+            if linked_pickup or ("接应" not in place and place in endpoint_label) or any(matches_step(place,s) for s in r.get("steps",[])):
+                reasons.append(f"第{fact['version']}报（{fact['status']}）：{fact['quote']}")
         if reasons:
             r.update(status="withheld",reason="原候选暂停使用，需确认新起点或重新核路。"+"；".join(reasons))
             for k in ("distance_m","duration_s","alternatives","steps"):r.pop(k,None)
         elif r.get("alternatives"):
-            closed=[f["subject"] for f in situation.get("facts",{}).values() if f.get("status")=="封闭"]
+            closed=[f["subject"] for f in situation.get("facts",{}).values() if f["kind"]=="access" and f.get("status")!="可通行"]
             r["alternatives"]=[p for p in r["alternatives"] if not any(
-                name in (step.get("road") or step.get("instruction") or "") for name in closed for step in p.get("steps",[]))]
+                matches_step(name,step) for name in closed for step in p.get("steps",[]))]
         output[purpose]=r
     return output

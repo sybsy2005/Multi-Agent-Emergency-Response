@@ -3,8 +3,9 @@ from types import SimpleNamespace
 
 from Agent.evidence_report import track_evidence
 from incidents.situation import derive
+from incidents.response_points import map_priorities, reported_points
 from tools.assessment_routes import hazard_markers, plan_routes, route_conflicts
-from webconsole.map_services import validate_options
+from webconsole.maps.map_services import validate_options
 
 
 def poi(name, x, kind):
@@ -21,7 +22,7 @@ class AssessmentMapTests(unittest.TestCase):
 
     def tools(self, tool, **kwargs):
         if tool=="poi_search":
-            return {"success":True,"data":{"pois":self.places[kwargs["keywords"]]}}
+            return {"success":True,"data":{"pois":self.places.get(kwargs["keywords"],[])}}
         self.assertEqual(tool,"route_planning")
         return {"success":True,"data":{"distance":420,"duration":320,
                 "steps":[{"polyline":kwargs["origin"]+";"+kwargs["destination"]}]}}
@@ -81,6 +82,50 @@ class AssessmentMapTests(unittest.TestCase):
         self.assertEqual(len(options["exits"]),1)
         self.assertEqual(options["assembly"]["coordinates"],gate["coordinates"])
 
+    def test_support_candidates_cannot_supply_an_ingress_origin(self):
+        info=self.info("办公楼八楼起火，有人被困")
+        info["type"]="火灾"
+        directory={"消防救援站":[poi("东区消防救援站","004000","消防机关"),poi("消防器材商店","005000","购物")],
+                   "急救站":[poi("区急救站","006000","医疗保健服务"),poi("急救站公交站","007000","交通设施")]}
+        def service(tool,**args):
+            if tool=="poi_search" and args["keywords"] in directory:
+                return {"success":True,"data":{"pois":directory[args["keywords"]]}}
+            return self.tools(tool,**args)
+        routes,places=plan_routes(service,info,self.start,detail=lambda _:None)
+        self.assertEqual({p["name"] for p in places if p["kind"].endswith("_station")},{"东区消防救援站","区急救站"})
+        self.assertEqual(routes["救援进场"]["status"],"unknown")
+        info["team_staging"]={"label":"水域队集结处","source":"值班员选点"}
+        info["team_origin_coordinates"]=self.second
+        del info["rescue_origin_coordinates"]
+        routes,places=plan_routes(service,info,self.start,detail=lambda _:None)
+        self.assertEqual(routes["救援进场"]["status"],"unknown")
+        self.assertEqual(next(p for p in places if p["kind"]=="team_staging")["coordinates"],self.second)
+        info.update(rescue_origin_coordinates=self.start,pickup_is_map_entrance=True)
+        self.assertEqual(plan_routes(service,info,self.start,detail=lambda _:None)[0]["救援进场"]["status"],"unknown")
+        info["pickup_is_map_entrance"]=False
+        line=plan_routes(service,info,self.start,detail=lambda _:None)[0]["救援进场"]
+        self.assertEqual((line["status"],line["origin"],line["destination"]),("map_candidate",self.second,self.start))
+
+    def test_focus_follows_disaster_and_supplements(self):
+        def focus(hazard,*reports):
+            return map_priorities(dict(type=hazard,situation=derive(reports)))
+        self.assertIn("fire_station",focus("地震","厂房受损"))
+        self.assertNotIn("ems_station",focus("地震","厂房受损，无人受伤"))
+        self.assertIn("ems_station",focus("地震","厂房受损","现场回报有伤员待转运"))
+        self.assertNotIn("fire_station",focus("洪涝","下穿隧道有人被困"))
+        self.assertIn("team_staging",focus("洪涝","下穿隧道有人被困"))
+        self.assertNotIn("ems_station",focus("洪涝","是否有人受伤？"))
+
+    def test_endpoint_reports_and_withdrawal(self):
+        text="水域救援队集结点改为北码头，坐标113.001,23，接应点：113,23"
+        points=reported_points(text)
+        self.assertEqual(points["assembly"]["label"],"北码头")
+        self.assertEqual(points["assembly"]["coordinates"],self.second)
+        self.assertEqual(points["pickup"]["coordinates"],self.start)
+        self.assertEqual(reported_points("若救援队集结点为113,23，则联系门岗。"),{})
+        self.assertIsNone(reported_points("救援队集结点已改为西门")["assembly"])
+        self.assertIsNone(reported_points("救援队集结点：113,23，已撤销")["assembly"])
+
     def test_blocked_road_uses_only_valid_provider_alternative(self):
         def service(tool, **args):
             result=self.tools(tool,**args)
@@ -98,7 +143,7 @@ class AssessmentMapTests(unittest.TestCase):
         def report(agent, state):
             agent._report_run["map_data"]={"facilities":[self.places["医院"][0]]}
             return SimpleNamespace(success=False,data={})
-        result=report(SimpleNamespace(agent_name="path_planning"),
+        result=report(SimpleNamespace(agent_name="path_planning",prompt_text="测试"),
                       {"user_input":"演练","disaster_info":self.info(),"agent_results":{}})
         self.assertFalse(result.success)
         self.assertEqual(result.data["facilities"][0]["name"],"接收医院")
