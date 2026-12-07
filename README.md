@@ -33,7 +33,7 @@
 | 文件 | 用途 |
 |---|---|
 | [config/milvus.yml](config/milvus.yml) | Milvus 服务地址和集合命名空间。命名空间参与集合名计算；连接已有知识库时沿用原值。 |
-| [config/amap.yml](config/amap.yml) | 高德网页地图的 JS Key、安全密钥和地形选项。保存后刷新地图；填写方法见[指挥台手册](docs/WEB_CONSOLE.md)。 |
+| [config/amap.example.yml](config/amap.example.yml) | 高德网页地图配置模板。首次配置时复制为 `config/amap.yml`，填入自己的 JS Key 和安全密钥，保存后刷新地图。详见[指挥台手册](docs/WEB_CONSOLE.md)。 |
 | [config/rag.yml](config/rag.yml) | 聊天模型、向量模型、资料目录、默认召回数，以及 Neo4j 地址、数据库、用户名和图谱空间。网页“验证并启用”会写回模型配置。 |
 | [config/agent.yml](config/agent.yml) | 岗位模型映射等设置。首轮执行顺序在工作流代码中。 |
 | [config/prompts.yml](config/prompts.yml) | 岗位名与提示词文件的对应关系。 |
