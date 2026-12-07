@@ -16,7 +16,7 @@
 | 账号、系统设置和地图服务在哪里 | [webconsole/admin](webconsole/admin/) 负责账号、验证码和系统设置，[webconsole/maps](webconsole/maps/) 负责地图代理、险情定位和疏散路线。 |
 | 日志、配置、密钥怎样读取 | [utils](utils/) 存各模块共用的读取、凭据和缓存代码。 |
 
-[docs](docs/) 存使用手册，[examples](examples/) 存演练输入，[outputs](outputs/) 存报告和历史结果。`logs/` 是运行日志，`.incident-local/` 是这台机器的服务数据、账号和加密凭据。
+[examples](examples/) 存演练输入，`outputs/` 存报告和历史结果。`logs/` 是运行日志，`.incident-local/` 是这台机器的服务数据、账号和加密凭据。
 
 ### 前端目录
 
@@ -33,7 +33,7 @@
 | 文件 | 用途 |
 |---|---|
 | [config/milvus.yml](config/milvus.yml) | Milvus 服务地址和集合命名空间。命名空间参与集合名计算；连接已有知识库时沿用原值。 |
-| [config/amap.example.yml](config/amap.example.yml) | 高德网页地图配置模板。首次配置时复制为 `config/amap.yml`，填入自己的 JS Key 和安全密钥，保存后刷新地图。详见[指挥台手册](docs/WEB_CONSOLE.md)。 |
+| [config/amap.example.yml](config/amap.example.yml) | 高德网页地图配置模板。首次配置时复制为 `config/amap.yml`，填入自己的 JS Key 和安全密钥，保存后刷新地图。 |
 | [config/rag.yml](config/rag.yml) | 聊天模型、向量模型、资料目录、默认召回数，以及 Neo4j 地址、数据库、用户名和图谱空间。网页“验证并启用”会写回模型配置。 |
 | [config/agent.yml](config/agent.yml) | 岗位模型映射等设置。首轮执行顺序在工作流代码中。 |
 | [config/prompts.yml](config/prompts.yml) | 岗位名与提示词文件的对应关系。 |
@@ -55,7 +55,7 @@ py -3.13 -m venv .venv-baseline
 | 九岗交互研判 | `.\.venv-baseline\Scripts\python.exe -X utf8 main.py` |
 | 事件台账命令 | `.\.venv-baseline\Scripts\python.exe -X utf8 main.py incident --help` |
 
-打开 [本机指挥台](http://127.0.0.1:8780/)。使用现有知识库前，启动原有 Neo4j 实例和 Milvus 服务。知识库的启动、迁移和核验命令见[知识库手册](docs/KNOWLEDGE.md)，本地模型与事件数据库分别见[模型手册](docs/LOCAL_CHAT.md)和[事件手册](docs/INCIDENTS.md)。
+打开 [本机指挥台](http://127.0.0.1:8780/)。使用现有知识库前，启动原有 Neo4j 实例和 Milvus 服务。
 
 常用维护入口按所属模块存放。从项目根目录用项目解释器执行 `-m incidents.start_db` 启动事件数据库，`-m model.download_bge` 下载或校验权重，`-m rag.milvus_kb verify` 回读现有向量索引。
 
